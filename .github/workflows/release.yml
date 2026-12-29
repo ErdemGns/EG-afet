@@ -79,15 +79,19 @@ jobs:
         shell: bash
         run: |
           mkdir out
-          find src-tauri/target -path '*/release/bundle/*' -type f \( -name '*-setup.exe' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.dmg' \) -print0 |
+          # Yalnızca uygulamanın kendi paketi alınır: bundle klasöründe derleme araçlarının AppImage dosyaları da bulunur
+          al() {
+            n=0
             while IFS= read -r -d '' f; do
-              case "$f" in
-                *-setup.exe) cp "$f" out/EG-AFET-Windows-x64-Setup.exe ;;
-                *.AppImage)  cp "$f" out/EG-AFET-Linux-x64.AppImage ;;
-                *.deb)       cp "$f" out/EG-AFET-Linux-x64.deb ;;
-                *.dmg)       cp "$f" out/EG-AFET-macOS-Universal.dmg ;;
-              esac
-            done
+              n=$((n + 1)); cp "$f" "out/$3"
+            done < <(find src-tauri/target -path "*/release/bundle/$1/EG AFET_*$2" -type f -print0)
+            if [ "$n" -ne 1 ]; then echo "::error::$1 için 1 paket bekleniyordu, $n bulundu"; exit 1; fi
+          }
+          case "${{ matrix.name }}" in
+            windows) al nsis -setup.exe EG-AFET-Windows-x64-Setup.exe ;;
+            linux)   al appimage .AppImage EG-AFET-Linux-x64.AppImage; al deb .deb EG-AFET-Linux-x64.deb ;;
+            macos)   al dmg .dmg EG-AFET-macOS-Universal.dmg ;;
+          esac
           ls -l out
       - uses: actions/upload-artifact@v4
         with:
