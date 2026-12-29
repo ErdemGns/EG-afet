@@ -1,0 +1,117 @@
+# EG AFET – çok platformlu sürüm derlemesi (Windows NSIS, Linux AppImage + deb, macOS universal dmg).
+# Etiket (v1.2.3) gönderildiğinde: derler ve taslak GitHub Release oluşturur.
+# Elle çalıştırıldığında (workflow_dispatch): yalnızca derler; paketler çalışmanın "Artifacts" bölümünde kalır.
+# Dosya adlarında sürüm numarası yoktur; README'deki releases/latest/download/… bağlantıları hep son sürümü verir.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - name: Linux bağımlılıkları
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - name: Rust testleri
+        working-directory: src-tauri
+        run: cargo test --lib
+
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            name: windows
+            args: --bundles nsis
+          - platform: ubuntu-22.04
+            name: linux
+            args: --bundles appimage,deb
+          - platform: macos-latest
+            name: macos
+            args: --target universal-apple-darwin --bundles app,dmg
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.name == 'macos' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - name: Linux bağımlılıkları
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - run: npm ci
+      - name: Paketleri derle
+        run: npx tauri build ${{ matrix.args }}
+        env:
+          # Apple geliştirici sertifikası yok: geçici (ad-hoc) imza. İmzasız paket Apple Silicon'da "hasarlı" görünür.
+          APPLE_SIGNING_IDENTITY: '-'
+      - name: Dosyaları sabit adlarla topla
+        shell: bash
+        run: |
+          mkdir out
+          find src-tauri/target -path '*/release/bundle/*' -type f \( -name '*-setup.exe' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.dmg' \) -print0 |
+            while IFS= read -r -d '' f; do
+              case "$f" in
+                *-setup.exe) cp "$f" out/EG-AFET-Windows-x64-Setup.exe ;;
+                *.AppImage)  cp "$f" out/EG-AFET-Linux-x64.AppImage ;;
+                *.deb)       cp "$f" out/EG-AFET-Linux-x64.deb ;;
+                *.dmg)       cp "$f" out/EG-AFET-macOS-Universal.dmg ;;
+              esac
+            done
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: out/*
+          if-no-files-found: error
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Taslak sürüm oluştur
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd out
+          sha256sum EG-AFET-* > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" EG-AFET-* SHA256SUMS.txt --draft --verify-tag \
+            --title "EG AFET ${GITHUB_REF_NAME#v}" --notes "Kurulum adımları README sayfasındadır. Değişiklikler: CHANGELOG.md"
