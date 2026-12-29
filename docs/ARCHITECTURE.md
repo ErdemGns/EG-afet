@@ -74,7 +74,7 @@ Durumlar:   queued → running → (verifying) → done | paused | error | cance
 
 | `Import.what` | Kaynak | Not |
 |---|---|---|
-| `assembly_afad` | GitHub: RKursatV/afad-toplanma-alani-acik-veri | 10 il; dosya başına 3 deneme |
+| `assembly_afad` | GitHub: RKursatV/afad-toplanma-alani-acik-veri | dosya başına 3 deneme; il/ilçe/mahalle alanın kendi kaydından okunur, kimliğe göre tekilleştirilir (K4) |
 | `assembly_osm`, `health`, `shelters` | Overpass API (3 ayna) | il il; kaldığı yerden devam; başarısız iller listelenir |
 | `places` | Overpass | yer adı araması (FTS) için |
 | `faults` | GEM Global Active Faults | Türkiye kutusuna kırpılır |

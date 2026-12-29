@@ -76,6 +76,7 @@ impl AppState {
         let conn = crate::db::open(&cfg.db_path()?)?;
         crate::library::index_bundled_guide(&conn)?;
         crate::places::seed_builtin(&conn)?;
+        crate::turkiye::repair_afad_provinces(&conn)?;
         *self.db.guard() = Some(conn);
         Ok(())
     }

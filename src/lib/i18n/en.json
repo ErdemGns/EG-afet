@@ -988,7 +988,7 @@
   "search_ph": "Area name or address",
   "user_added": "added manually",
   "pick_hint": "Choose a province or search.",
-  "note": "AFAD data comes from an open-data mirror (RKursatV) of the e-Devlet “Emergency Assembly Area” service and covers 11 earthquake-zone provinces; OpenStreetMap is used for others. Areas may change: verify via e-Devlet or AFAD.",
+  "note": "AFAD data comes from an open-data mirror (RKursatV) of the e-Devlet “Emergency Assembly Area” service. Coverage is partial: even in the earthquake zone it has no records for Adana and very few for Osmaniye and Diyarbakır, so download the OpenStreetMap data too. An area missing from the list may still exist, and areas may change: verify via e-Devlet or AFAD.",
   "no_data_inline": "No assembly area data yet. Download it below with one click, import a file or add one manually."
  },
  "health": {

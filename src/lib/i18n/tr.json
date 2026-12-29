@@ -988,7 +988,7 @@
   "search_ph": "Alan adı veya adres",
   "user_added": "elle eklendi",
   "pick_hint": "Bir il seçin veya arama yapın.",
-  "note": "AFAD verileri e-Devlet’teki “Acil Toplanma Alanı Sorgulama” hizmetinden derlenmiş açık veri aynasından (RKursatV) alınır ve 11 deprem bölgesi ilini kapsar; diğer iller için OpenStreetMap kullanılır. Alanlar değişebilir: e-Devlet veya AFAD’dan doğrulayın.",
+  "note": "AFAD verileri e-Devlet’teki “Acil Toplanma Alanı Sorgulama” hizmetinden derlenmiş açık veri aynasından (RKursatV) alınır. Kapsamı kısmidir: deprem bölgesinde bile Adana’da kayıt yoktur, Osmaniye ve Diyarbakır’da çok azdır; eksik yerler için OpenStreetMap verisini de indirin. Listede görünmemesi alan olmadığı anlamına gelmez, alanlar değişebilir: e-Devlet veya AFAD’dan doğrulayın.",
   "no_data_inline": "Toplanma alanı verisi henüz indirilmedi. Aşağıdan tek tıkla indirebilir, dosyadan içe aktarabilir veya elle ekleyebilirsiniz."
  },
  "health": {

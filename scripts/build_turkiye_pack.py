@@ -9,7 +9,7 @@ ile çevrimdışı yüklenir. Böylece internete erişimi olmayan bilgisayarlara
 USB bellekle hazır veri taşınabilir.
 
 Kaynaklar ve lisanslar:
-  - AFAD toplanma alanları (10 il): github.com/RKursatV/afad-toplanma-alani-acik-veri
+  - AFAD toplanma alanları (deprem bölgesi, kısmi): github.com/RKursatV/afad-toplanma-alani-acik-veri
   - OpenStreetMap (Overpass API): toplanma noktaları, sağlık, geçici barınma, yerleşimler — ODbL 1.0
   - GEM Global Active Faults Database — CC BY-SA 4.0 (Türkiye kutusuna kırpılır)
 
@@ -110,29 +110,32 @@ def point(e: dict):
 # --------------------------------------------------------------------- AFAD
 def build_afad(db: sqlite3.Connection):
     files = json.loads(get(f"{AFAD_API}/contents/iller?ref=main"))
-    n = 0
+    seen = set()
     for f in files:
-        if not f["name"].endswith(".json"):
+        # "Toplu" dosyası il dosyalarının birleşimidir
+        if not f["name"].endswith(".json") or "Toplu" in f["name"]:
             continue
         print(f"AFAD: {f['name']}")
         commits = json.loads(get(f"{AFAD_API}/commits?path=iller/{urllib.parse.quote(f['name'])}&per_page=1"))
         date = commits[0]["commit"]["committer"]["date"][:10] if commits else dt.date.today().isoformat()
         data = json.loads(get(AFAD_RAW + urllib.parse.quote(f["name"])))
-        for il_name, il in data.items():
-            for ilce_name, ilce in (il.get("ilceler") or {}).items():
-                for mah_name, mah in (ilce.get("mahalleler") or {}).items():
+        # Başlıklar alanın yerini değil, sorgulanan mahalleyi gösterir: il/ilçe/mahalle alanın kendi
+        # kaydından okunur, birçok mahallenin altında yinelenen alan bir kez yazılır.
+        for il in data.values():
+            for ilce in (il.get("ilceler") or {}).values():
+                for mah in (ilce.get("mahalleler") or {}).values():
                     for aid, a in (mah.get("toplanmaAlanlari") or {}).items():
-                        if a.get("x") is None or a.get("y") is None:
+                        if a.get("x") is None or a.get("y") is None or aid in seen:
                             continue
+                        seen.add(aid)
                         db.execute(
                             "INSERT OR REPLACE INTO assembly VALUES(?,?,?,?,?,?,?,?,?,?)",
-                            (f"afad-{aid}", title_tr(il_name), title_tr(a.get("ilce_adi") or ilce_name), title_tr(a.get("mahalle_adi") or mah_name),
+                            (f"afad-{aid}", title_tr(a.get("il_adi") or ""), title_tr(a.get("ilce_adi") or ""), title_tr(a.get("mahalle_adi") or ""),
                              title_tr(a.get("tesis_adi") or "Toplanma Alanı"), (a.get("acik_adres") or "").strip() or None,
                              float(a["y"]), float(a["x"]), "AFAD (e-Devlet) – RKursatV açık veri aynası", date),
                         )
-                        n += 1
         db.commit()
-    print(f"AFAD: {n} toplanma alanı")
+    print(f"AFAD: {len(seen)} toplanma alanı")
 
 
 # --------------------------------------------------------------------- OSM
