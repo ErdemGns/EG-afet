@@ -33,8 +33,12 @@ Bilgisayarınıza uygun düğmeye tıklayın; indirme hemen başlar.
 <div align="center">
 
 <a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Windows-x64-Setup.exe"><img src="docs/gorseller/indir-windows.svg" alt="Windows için indir (.exe)" width="264"></a>
+<br><br>
+<a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Linux-x64.AppImage"><img src="docs/gorseller/indir-linux.svg" alt="Linux için indir (.AppImage)" width="264"></a>
+&nbsp;
+<a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Linux-x64.deb"><img src="docs/gorseller/indir-linux-deb.svg" alt="Ubuntu / Debian için indir (.deb)" width="264"></a>
 
-**Linux ve macOS** paketleri hazırlanıyor; yakında burada olacak.
+**macOS** paketi hazırlanıyor; yakında burada olacak.
 
 Ücretsiz · Hesap gerekmez · [Tüm sürümler](https://github.com/ErdemGns/EG-afet/releases)
 
@@ -54,9 +58,31 @@ Bilgisayarınıza uygun düğmeye tıklayın; indirme hemen başlar.
 
 </details>
 
+<details>
+<summary><b>🐧 Linux</b> (64 bit, Ubuntu 22.04 veya daha yeni)</summary>
+
+**Ubuntu / Debian (`.deb`)** – dosyayı indirdiğiniz klasörde:
+
+```bash
+sudo apt install ./EG-AFET-Linux-x64.deb
+```
+
+**Diğer dağıtımlar (`.AppImage`)** – kurulum gerekmez, çalıştırma izni verip açın:
+
+```bash
+chmod +x EG-AFET-Linux-x64.AppImage
+./EG-AFET-Linux-x64.AppImage
+```
+
+AppImage açılmazsa dağıtımınızın FUSE 2 paketini kurun (Ubuntu 22.04: `libfuse2`, 24.04: `libfuse2t64`).
+
+</details>
+
 > [!NOTE]
-> **Güvenlik uyarısı neden çıkıyor?** Yükleyicilerde ücretli bir geliştirici sertifikası yok; Windows ve macOS bu yüzden uyarabilir.
+> **Güvenlik uyarısı neden çıkıyor?** Yükleyicilerde ücretli bir geliştirici sertifikası yok; Windows ve macOS bu yüzden uyarır.
 > Dosyaları yalnızca bu sayfadan indirin. Doğrulamak isterseniz SHA-256 değerleri [sürüm sayfasındadır](https://github.com/ErdemGns/EG-afet/releases/latest).
+>
+> Linux paketleri yenidir: temiz Ubuntu 22.04 ve 24.04 sanal bilgisayarlarında açıldığı denendi, günlük kullanımda ayrıntılı denenmedi. Sorun yaşarsanız [bize bildirin](https://github.com/ErdemGns/EG-afet/issues).
 
 <a id="neler-yapar"></a>
 
@@ -172,7 +198,7 @@ Yeni yükleyiciyi bu sayfadan indirip kurun. Verileriniz ayrı klasörde olduğu
 
 Son indirdiğiniz tarih kadar.
 
-**Toplanma alanı kayıtları eksiktir.** Deprem bölgesindeki 10 il için AFAD kaynaklı Şubat 2023 verisi kullanılır. Diğer illerin kayıtları OpenStreetMap'ten gelir; sayıları azdır ve birçok ilde hiç yoktur. Şimdiden kendi mahallenizin toplanma alanını [e-Devlet](https://www.turkiye.gov.tr)'ten öğrenip uygulamaya elle ekleyin.
+**Toplanma alanı kayıtları eksiktir.** AFAD kaynaklı veri Şubat 2023 tarihlidir; Hatay, Kahramanmaraş, Gaziantep ve Şanlıurfa gibi deprem illerinde yoğunlaşır, Adana için hiç kayıt içermez. Diğer kayıtlar OpenStreetMap'ten gelir; sayıları azdır ve birçok ilde hiç yoktur. Şimdiden kendi mahallenizin toplanma alanını [e-Devlet](https://www.turkiye.gov.tr)'ten öğrenip uygulamaya elle ekleyin.
 
 </details>
 
@@ -210,7 +236,7 @@ rustup target add aarch64-apple-darwin x86_64-apple-darwin
 npm run tauri build -- --target universal-apple-darwin
 ```
 
-Çıktılar `src-tauri/target/release/bundle/` (macOS'ta `target/universal-apple-darwin/release/bundle/`) altındadır.
+Çıktılar `src-tauri/target/release/bundle/` (macOS'ta `target/universal-apple-darwin/release/bundle/`) altındadır. `v*` etiketi gönderildiğinde `.github/workflows/release.yml` üç platformu otomatik derleyip taslak bir GitHub Release oluşturur.
 
 ### Proje yapısı
 
@@ -280,7 +306,7 @@ Oluşan dosya uygulamada **İndirme ve Paket Yöneticisi → Veri paketi (SQLite
 | ZIM içerikleri | `opds.library.kiwix.org` (OPDS v2) | `library.kiwix.org` artık bu adrese yönlendiriyor. wikiHow ZIM'i katalogda bulunmadığından listeye alınmadı. |
 | ZIM okuyucu | `download.kiwix.org/release/kiwix-tools/` | GPL-3.0 olduğu için gömülmez; ilk kullanımda indirilir, MD5 ile doğrulanır. |
 | Harita | Protomaps günlük yapıları (`build.protomaps.com`) + `go-pmtiles extract` | Ülke/il bölgesi HTTP Range ile çıkarılır. Kendi aynanızı veya yerel `.pmtiles` dosyanızı Ayarlar'dan ekleyebilirsiniz (HAS_Disk benzeri kurulumlar). |
-| Toplanma alanları | AFAD/e-Devlet açık veri aynası (RKursatV) — deprem bölgesindeki 10 il | AFAD sitesi otomatik erişime kapalıdır; diğer iller için OpenStreetMap `emergency=assembly_point` kullanılır. CSV/GeoJSON içe aktarma ve elle ekleme mümkündür. |
+| Toplanma alanları | AFAD/e-Devlet açık veri aynası (RKursatV) — deprem bölgesi, kapsamı kısmi (Adana için kayıt yok) | AFAD sitesi otomatik erişime kapalıdır; diğer iller için OpenStreetMap `emergency=assembly_point` kullanılır. CSV/GeoJSON içe aktarma ve elle ekleme mümkündür. |
 | Sağlık noktaları | OpenStreetMap (HOT/HDX haftalık dışa aktarımları; yedek: Overpass) | Sağlık Bakanlığı listeleri için CSV içe aktarıcı vardır. Nöbetçi eczane bilgisi günlük değiştiğinden sunulmaz (uyarı gösterilir). |
 | Depremler | Kandilli `lst0.asp`, AFAD `apiv2`, EMSC FDSN, USGS GeoJSON | Önbelleğe alınır, “güncelleme zamanı” gösterilir. AFAD API'si boş dönerse diğer kaynaklar kullanılır. |
 | Aktif faylar | GEM Global Active Faults (CC BY-SA 4.0) | MTA Diri Fay Haritası'nın yeniden dağıtım lisansı açık olmadığı için kullanılmaz. |

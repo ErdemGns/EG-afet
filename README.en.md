@@ -31,8 +31,12 @@ In a major earthquake the **internet, phones and electricity** are often the fir
 <div align="center">
 
 <a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Windows-x64-Setup.exe"><img src="docs/gorseller/indir-windows.svg" alt="Download for Windows (.exe)" width="264"></a>
+<br><br>
+<a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Linux-x64.AppImage"><img src="docs/gorseller/indir-linux.svg" alt="Download for Linux (.AppImage)" width="264"></a>
+&nbsp;
+<a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Linux-x64.deb"><img src="docs/gorseller/indir-linux-deb.svg" alt="Download for Ubuntu / Debian (.deb)" width="264"></a>
 
-**Linux and macOS** packages are being prepared and will appear here soon.
+The **macOS** package is being prepared and will appear here soon.
 
 Free · No account · [All releases](https://github.com/ErdemGns/EG-afet/releases)
 
@@ -50,9 +54,31 @@ Free · No account · [All releases](https://github.com/ErdemGns/EG-afet/release
 
 </details>
 
+<details>
+<summary><b>🐧 Linux</b> (64-bit, Ubuntu 22.04 or newer)</summary>
+
+**Ubuntu / Debian (`.deb`)**, in the download folder:
+
+```bash
+sudo apt install ./EG-AFET-Linux-x64.deb
+```
+
+**Other distributions (`.AppImage`)**, no installation needed:
+
+```bash
+chmod +x EG-AFET-Linux-x64.AppImage
+./EG-AFET-Linux-x64.AppImage
+```
+
+If the AppImage does not start, install your distribution's FUSE 2 package (Ubuntu 22.04: `libfuse2`, 24.04: `libfuse2t64`).
+
+</details>
+
 > [!NOTE]
 > **Why the security warning?** The installers do not carry a paid developer certificate, so Windows and macOS warn about them.
 > Download only from this page. SHA-256 values are on the [release page](https://github.com/ErdemGns/EG-afet/releases/latest).
+>
+> The Linux packages are new: they were checked to start on clean Ubuntu 22.04 and 24.04 virtual machines, but have not been tested in depth in daily use yet. Please [report problems](https://github.com/ErdemGns/EG-afet/issues).
 
 <a id="features"></a>
 
@@ -152,7 +178,7 @@ Download and run the new installer from this page. Your data lives in a separate
 
 As current as your last download.
 
-**Assembly area records are incomplete.** The 10 earthquake-zone provinces use AFAD-sourced data from February 2023. Other provinces rely on OpenStreetMap, which has few records and none at all for many provinces. Look up your own assembly area on the official e-Devlet service now and add it to the app by hand.
+**Assembly area records are incomplete.** The AFAD-sourced data dates from February 2023; it is concentrated in earthquake-zone provinces such as Hatay, Kahramanmaraş, Gaziantep and Şanlıurfa and has nothing for Adana. The rest comes from OpenStreetMap, which has few records and none at all for many provinces. Look up your own assembly area on the official e-Devlet service now and add it to the app by hand.
 
 </details>
 
@@ -190,7 +216,7 @@ rustup target add aarch64-apple-darwin x86_64-apple-darwin
 npm run tauri build -- --target universal-apple-darwin
 ```
 
-Artifacts land in `src-tauri/target/release/bundle/` (on macOS `target/universal-apple-darwin/release/bundle/`).
+Artifacts land in `src-tauri/target/release/bundle/` (on macOS `target/universal-apple-darwin/release/bundle/`). Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds all three platforms and creates a draft GitHub Release.
 
 </details>
 
@@ -227,7 +253,7 @@ Load it in **Package Manager → Import data pack (SQLite)**. The script uses on
 | ZIM content | `opds.library.kiwix.org` (OPDS v2) | wikiHow is not in the Kiwix catalog, so it is not listed. |
 | ZIM reader | `download.kiwix.org/release/kiwix-tools/` | GPL-3.0, therefore not bundled; downloaded on first use and MD5-verified. |
 | Maps | Protomaps daily builds + `go-pmtiles extract` | Regions are extracted with HTTP Range requests. You can add your own mirror or local `.pmtiles` in Settings. |
-| Assembly areas | AFAD/e-Devlet open data mirror (RKursatV) — 10 earthquake-zone provinces | The AFAD site blocks automated access; other provinces use OpenStreetMap `emergency=assembly_point`. CSV/GeoJSON import and manual entry are supported. |
+| Assembly areas | AFAD/e-Devlet open data mirror (RKursatV) — earthquake zone, partial coverage (none for Adana) | The AFAD site blocks automated access; other provinces use OpenStreetMap `emergency=assembly_point`. CSV/GeoJSON import and manual entry are supported. |
 | Health facilities | OpenStreetMap (Overpass) | A CSV importer exists for Ministry of Health lists. Duty pharmacies change daily and are not provided (a warning is shown). |
 | Earthquakes | Kandilli, AFAD `apiv2`, EMSC FDSN, USGS GeoJSON | Cached with “updated at” time; falls back to other sources if one fails. |
 | Active faults | GEM Global Active Faults (CC BY-SA 4.0) | The MTA Active Fault Map is not used because its redistribution licence is not open. |
