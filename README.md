@@ -33,12 +33,12 @@ Bilgisayarınıza uygun düğmeye tıklayın; indirme hemen başlar.
 <div align="center">
 
 <a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Windows-x64-Setup.exe"><img src="docs/gorseller/indir-windows.svg" alt="Windows için indir (.exe)" width="264"></a>
+&nbsp;
+<a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-macOS-Universal.dmg"><img src="docs/gorseller/indir-macos.svg" alt="macOS için indir (.dmg)" width="264"></a>
 <br><br>
 <a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Linux-x64.AppImage"><img src="docs/gorseller/indir-linux.svg" alt="Linux için indir (.AppImage)" width="264"></a>
 &nbsp;
 <a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Linux-x64.deb"><img src="docs/gorseller/indir-linux-deb.svg" alt="Ubuntu / Debian için indir (.deb)" width="264"></a>
-
-**macOS** paketi hazırlanıyor; yakında burada olacak.
 
 Ücretsiz · Hesap gerekmez · [Tüm sürümler](https://github.com/ErdemGns/EG-afet/releases)
 
@@ -55,6 +55,15 @@ Bilgisayarınıza uygun düğmeye tıklayın; indirme hemen başlar.
 2. "Windows kişisel bilgisayarınızı korudu" penceresi çıkarsa **Ek bilgi → Yine de çalıştır** seçin.
 3. Dili seçip kurulumu tamamlayın. Yönetici şifresi gerekmez.
 4. **EG AFET**'i Başlat menüsünden açın.
+
+</details>
+
+<details>
+<summary><b>🍎 macOS</b> (Apple Silicon ve Intel)</summary>
+
+1. İndirdiğiniz **`EG-AFET-macOS-Universal.dmg`** dosyasını açın, **EG AFET** simgesini **Applications (Uygulamalar)** klasörüne sürükleyin.
+2. Uygulamayı açın. macOS ilk seferde engellerse uyarıyı kapatın.
+3. **Sistem Ayarları → Gizlilik ve Güvenlik** sayfasının altındaki **Yine de Aç** düğmesine basıp onaylayın. Bu yalnızca bir kez gerekir.
 
 </details>
 
@@ -82,7 +91,7 @@ AppImage açılmazsa dağıtımınızın FUSE 2 paketini kurun (Ubuntu 22.04: `l
 > **Güvenlik uyarısı neden çıkıyor?** Yükleyicilerde ücretli bir geliştirici sertifikası yok; Windows ve macOS bu yüzden uyarır.
 > Dosyaları yalnızca bu sayfadan indirin. Doğrulamak isterseniz SHA-256 değerleri [sürüm sayfasındadır](https://github.com/ErdemGns/EG-afet/releases/latest).
 >
-> Linux paketleri yenidir: temiz Ubuntu 22.04 ve 24.04 sanal bilgisayarlarında açıldığı denendi, günlük kullanımda ayrıntılı denenmedi. Sorun yaşarsanız [bize bildirin](https://github.com/ErdemGns/EG-afet/issues).
+> Linux ve macOS paketleri yenidir: temiz sanal bilgisayarlarda açıldığı denendi, günlük kullanımda ayrıntılı denenmedi. Sorun yaşarsanız [bize bildirin](https://github.com/ErdemGns/EG-afet/issues).
 
 <a id="neler-yapar"></a>
 

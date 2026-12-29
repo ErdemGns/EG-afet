@@ -31,12 +31,12 @@ In a major earthquake the **internet, phones and electricity** are often the fir
 <div align="center">
 
 <a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Windows-x64-Setup.exe"><img src="docs/gorseller/indir-windows.svg" alt="Download for Windows (.exe)" width="264"></a>
+&nbsp;
+<a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-macOS-Universal.dmg"><img src="docs/gorseller/indir-macos.svg" alt="Download for macOS (.dmg)" width="264"></a>
 <br><br>
 <a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Linux-x64.AppImage"><img src="docs/gorseller/indir-linux.svg" alt="Download for Linux (.AppImage)" width="264"></a>
 &nbsp;
 <a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Linux-x64.deb"><img src="docs/gorseller/indir-linux-deb.svg" alt="Download for Ubuntu / Debian (.deb)" width="264"></a>
-
-The **macOS** package is being prepared and will appear here soon.
 
 Free · No account · [All releases](https://github.com/ErdemGns/EG-afet/releases)
 
@@ -51,6 +51,15 @@ Free · No account · [All releases](https://github.com/ErdemGns/EG-afet/release
 2. If "Windows protected your PC" appears, choose **More info → Run anyway**.
 3. Pick a language and finish the setup. No admin password is needed.
 4. Open **EG AFET** from the Start menu.
+
+</details>
+
+<details>
+<summary><b>🍎 macOS</b> (Apple Silicon and Intel)</summary>
+
+1. Open **`EG-AFET-macOS-Universal.dmg`** and drag **EG AFET** to **Applications**.
+2. Open the app. If macOS blocks it the first time, close the warning.
+3. Go to **System Settings → Privacy & Security**, scroll down, choose **Open Anyway** and confirm. This is needed only once.
 
 </details>
 
@@ -78,7 +87,7 @@ If the AppImage does not start, install your distribution's FUSE 2 package (Ubun
 > **Why the security warning?** The installers do not carry a paid developer certificate, so Windows and macOS warn about them.
 > Download only from this page. SHA-256 values are on the [release page](https://github.com/ErdemGns/EG-afet/releases/latest).
 >
-> The Linux packages are new: they were checked to start on clean Ubuntu 22.04 and 24.04 virtual machines, but have not been tested in depth in daily use yet. Please [report problems](https://github.com/ErdemGns/EG-afet/issues).
+> The Linux and macOS packages are new: they were checked to start on clean virtual machines, but have not been tested in depth in daily use yet. Please [report problems](https://github.com/ErdemGns/EG-afet/issues).
 
 <a id="features"></a>
 
