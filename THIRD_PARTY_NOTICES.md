@@ -41,7 +41,7 @@ EG AFET is MIT-licensed. It uses the following open-source components and open d
 | Veri / Data | Kaynak / Source | Lisans / Licence |
 |---|---|---|
 | Harita döşemeleri / Map tiles | OpenStreetMap katkıcıları, Protomaps günlük yapıları | ODbL 1.0 (© OpenStreetMap contributors) |
-| Toplanma alanları (10 il) | AFAD / e-Devlet verilerinden derlenen açık veri aynası: github.com/RKursatV/afad-toplanma-alani-acik-veri | Depodaki lisans; veri sahibi AFAD |
+| Toplanma alanları (deprem bölgesi, kısmi) | AFAD / e-Devlet verilerinden derlenen açık veri aynası: github.com/RKursatV/afad-toplanma-alani-acik-veri | Depodaki lisans; veri sahibi AFAD |
 | Toplanma alanı, sağlık noktası, geçici barınma, yerleşim yerleri | OpenStreetMap; HOT (Humanitarian OpenStreetMap Team) HDX dışa aktarımları ve Overpass API | ODbL 1.0 |
 | Aktif faylar / Active faults | GEM Global Active Faults Database | CC BY-SA 4.0 |
 | Depremler / Earthquakes | Kandilli Rasathanesi (Boğaziçi Ü.), AFAD, EMSC, USGS | Kaynakların kullanım koşulları; USGS: kamu malı |

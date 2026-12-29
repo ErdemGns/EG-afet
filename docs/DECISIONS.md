@@ -12,7 +12,11 @@ GPL-3.0 lisansı nedeniyle MIT uygulamaya gömülmez; ilk kullanımda resmi sunu
 MTA Diri Fay Haritası'nın yeniden dağıtım lisansı açık değil. GEM Global Active Faults (CC BY-SA 4.0) kullanılır.
 
 ### K4 – AFAD toplanma alanları GitHub aynasından
-AFAD sitesi otomatik erişime kapalı. RKursatV açık veri aynası (10 il) + diğer iller için OSM `emergency=assembly_point`.
+AFAD sitesi otomatik erişime kapalı. RKursatV açık veri aynası (10 il için sorgulanmış) + diğer yerler için OSM `emergency=assembly_point`.
+Dosyalardaki il → ilçe → mahalle başlıkları alanın yerini değil **sorgulanan mahalleyi** gösterir: 12/2026'da 34.771 başvuru yalnızca
+1.406 ayrı alana işaret ediyor ve çoğu başka ilde (Adana dosyasındaki 2.876 başvurunun hiçbiri Adana'da değil). Bu yüzden il `il_adi`ndan,
+yoksa koordinattan alınır ve alanlar kimliğe göre bir kez saklanır. Eski sürümün yazdığı yanlış iller veritabanı açılırken bir kez düzeltilir
+(`turkiye::repair_afad_provinces`).
 
 ### K5 – Nöbetçi eczane sunulmaz
 Günlük değişir, çevrimdışı tutulamaz. Kullanıcıya açık uyarı gösterilir.

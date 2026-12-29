@@ -1,5 +1,15 @@
 # Sürüm notları
 
+## Yayımlanmadı
+
+### Düzeltmeler
+- **AFAD toplanma alanları artık doğru ilde listeleniyor.** Alanlar, bulundukları il yerine kaynaktaki sorgu başlığının iliyle kaydediliyordu
+  (ör. Hatay/Yayladağı ve Şanlıurfa/Akçakale "Adana" altında görünüyordu). Önceden indirilmiş veriler uygulama ilk açıldığında internet gerekmeden
+  düzeltilir; eski veri paketleri de içe aktarılırken düzeltilir. Koordinatlar ve haritadaki yerler zaten doğruydu.
+- İndirme sonunda gerçekte saklanan alan sayısı yazılır (34.771 yerine 1.406; aradaki fark aynı alanların yinelenmesiydi, kayıp alan yok).
+- AFAD verisinin kapsamının kısmi olduğu açıkça belirtilir: kaynakta Adana için kayıt yok, Osmaniye (4) ve Diyarbakır (1) için çok az.
+  Bu illerde OpenStreetMap toplanma noktalarını da indirin.
+
 ## 1.4.1 – 2026-12-25
 
 ### Düzeltmeler

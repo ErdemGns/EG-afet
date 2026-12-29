@@ -3,8 +3,8 @@
 //!
 //! Veri kaynakları ve yedek yollar:
 //! - Toplanma alanları: e-Devlet "Acil Toplanma Alanı Sorgulama" verisinin açık
-//!   aynası (RKursatV/afad-toplanma-alani-acik-veri, şu an deprem bölgesindeki
-//!   10 il). Diğer iller için OpenStreetMap `emergency=assembly_point` verisi,
+//!   aynası (RKursatV/afad-toplanma-alani-acik-veri; deprem bölgesindeki 10 il
+//!   için sorgulanmış, kapsamı kısmi). Diğer yerler için OpenStreetMap `emergency=assembly_point` verisi,
 //!   dosyadan içe aktarma (JSON/GeoJSON/CSV) ve elle ekleme yedek yol olarak sunulur.
 //! - Sağlık noktaları ve barınma: OpenStreetMap (Overpass API, Geofabrik ile aynı
 //!   OSM verisi) + Sağlık Bakanlığı açık veri CSV dosyalarının içe aktarımı.
@@ -473,28 +473,48 @@ pub fn insert_assembly(conn: &Connection, a: &Assembly) -> Result<()> {
     Ok(())
 }
 
+/// Toplanma alanının ili. Resmî kayıttaki ad (`il_adi`) bilinen bir ilse o, değilse
+/// koordinatın düştüğü il kullanılır; ikisi de yoksa boş kalır (yanlış il yazılmaz).
+fn afad_province(il_adi: Option<&str>, lat: f64, lon: f64, provs: &[Province]) -> String {
+    il_adi
+        .and_then(|n| provs.iter().find(|p| fold(&p.name) == fold(n)))
+        .or_else(|| places::province_code_at(lat, lon).and_then(|code| provs.iter().find(|p| p.code == code)))
+        .map(|p| p.name.clone())
+        .unwrap_or_default()
+}
+
 /// RKursatV deposundaki il JSON yapısını çözer.
+///
+/// Dosyadaki il → ilçe → mahalle başlıkları alanın yerini DEĞİL, e-Devlet'te sorgulanan mahalleyi
+/// gösterir; altındaki alanlar başka ilde olabilir (ör. Adana dosyasında yalnızca başka illerin alanları var)
+/// ve aynı alan yüzlerce mahallenin altında tekrarlanır. Bu yüzden konum bilgisi alanın kendi
+/// kaydından okunur ve her kimlik bir kez döndürülür (tekrarlar yalnızca saklanmayan `sokak_adi`nda farklıdır).
 pub fn parse_afad_province(v: &Value, data_date: &str) -> Vec<Assembly> {
     let mut out = Vec::new();
+    let mut seen = std::collections::HashSet::new();
+    let provs = provinces();
     let Some(obj) = v.as_object() else { return out };
-    for (il_name, il) in obj {
+    for il in obj.values() {
         let Some(ilceler) = il.get("ilceler").and_then(|x| x.as_object()) else { continue };
-        for (ilce_name, ilce) in ilceler {
+        for ilce in ilceler.values() {
             let Some(mahalleler) = ilce.get("mahalleler").and_then(|x| x.as_object()) else { continue };
-            for (mah_name, mah) in mahalleler {
+            for mah in mahalleler.values() {
                 let Some(areas) = mah.get("toplanmaAlanlari").and_then(|x| x.as_object()) else { continue };
                 for (id, a) in areas {
-                    let (Some(x), Some(y)) = (a.get("x").and_then(|v| v.as_f64()), a.get("y").and_then(|v| v.as_f64())) else { continue };
-                    let s = |k: &str| a.get(k).and_then(|v| v.as_str()).map(|s| s.trim().to_string());
+                    let (Some(lon), Some(lat)) = (a.get("x").and_then(|v| v.as_f64()), a.get("y").and_then(|v| v.as_f64())) else { continue };
+                    if !valid_coord(lat, lon) || !seen.insert(id.as_str()) {
+                        continue;
+                    }
+                    let s = |k: &str| a.get(k).and_then(|v| v.as_str()).map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
                     out.push(Assembly {
                         id: format!("afad-{id}"),
-                        il: title_tr(il_name),
-                        ilce: title_tr(&s("ilce_adi").unwrap_or_else(|| ilce_name.clone())),
-                        mahalle: title_tr(&s("mahalle_adi").unwrap_or_else(|| mah_name.clone())),
+                        il: afad_province(s("il_adi").as_deref(), lat, lon, &provs),
+                        ilce: s("ilce_adi").map(|n| title_tr(&n)).unwrap_or_default(),
+                        mahalle: s("mahalle_adi").map(|n| title_tr(&n)).unwrap_or_default(),
                         name: s("tesis_adi").map(|n| title_tr(&n)).unwrap_or_else(|| "Toplanma Alanı".into()),
                         address: s("acik_adres"),
-                        lat: y,
-                        lon: x,
+                        lat,
+                        lon,
                         source: "AFAD (e-Devlet) – RKursatV açık veri aynası".into(),
                         data_date: data_date.into(),
                         user_added: false,
@@ -504,6 +524,37 @@ pub fn parse_afad_province(v: &Value, data_date: &str) -> Vec<Assembly> {
         }
     }
     out
+}
+
+/// AFAD kayıtlarının ilini koordinatlarından yeniden bulur; düzeltilen kayıt sayısını döndürür.
+/// 1.4.1 ve öncesi (uygulama ve veri paketi betiği) il olarak sorgulanan mahallenin ilini yazıyordu.
+fn fix_afad_provinces(conn: &Connection) -> Result<usize> {
+    let names: std::collections::HashMap<String, String> = provinces().into_iter().map(|p| (p.code, p.name)).collect();
+    let rows: Vec<(String, String, f64, f64)> = conn
+        .prepare("SELECT id, il, lat, lon FROM assembly WHERE id LIKE 'afad-%'")?
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))?
+        .collect::<std::result::Result<_, _>>()?;
+    let mut n = 0;
+    for (id, il, lat, lon) in rows {
+        let Some(real) = places::province_code_at(lat, lon).and_then(|code| names.get(&code)) else { continue };
+        if *real != il {
+            n += conn.execute("UPDATE assembly SET il=?2, il_f=?3 WHERE id=?1", params![id, real, fold(real)])?;
+        }
+    }
+    Ok(n)
+}
+
+/// Eski sürümle kurulmuş yanlış il bilgisini, veritabanı ilk açıldığında bir kez düzeltir (internet gerekmez).
+pub fn repair_afad_provinces(conn: &Connection) -> Result<()> {
+    const KEY: &str = "assembly_afad_il_fix";
+    if crate::db::kv_get(conn, KEY)?.is_some() {
+        return Ok(());
+    }
+    let tx = conn.unchecked_transaction()?;
+    fix_afad_provinces(&tx)?;
+    crate::db::kv_set(&tx, KEY, "1")?;
+    tx.commit()?;
+    Ok(())
 }
 
 async fn github_file_date(app: &AppHandle, path: &str) -> Option<String> {
@@ -556,7 +607,8 @@ async fn import_assembly_afad(app: &AppHandle, stop: &AtomicU8, p: &Progress) ->
         names = ["Adana", "Adiyaman", "Diyarbakir", "Gaziantep", "Hatay", "Kahramanmaras", "Kilis", "Malatya", "Osmaniye", "Sanliurfa"].iter().map(|s| format!("{s}.json")).collect();
     }
     let total = names.len() as u64;
-    let mut count = 0usize;
+    // Aynı alan birden çok il dosyasında geçer; gerçekte saklanan alanlar sayılır
+    let mut saved = std::collections::HashSet::new();
     for (i, name) in names.iter().enumerate() {
         if stopped(stop) {
             return Ok(Outcome::Interrupted);
@@ -570,7 +622,6 @@ async fn import_assembly_afad(app: &AppHandle, stop: &AtomicU8, p: &Progress) ->
             Err(e) => return Err(anyhow!("{} dosyası alınamadı: {e}", name.trim_end_matches(".json"))),
         };
         let list = parse_afad_province(&v, &date);
-        count += list.len();
         st(app).with_db(|c| {
             let tx = c.unchecked_transaction()?;
             for a in &list {
@@ -579,12 +630,13 @@ async fn import_assembly_afad(app: &AppHandle, stop: &AtomicU8, p: &Progress) ->
             tx.commit()?;
             Ok(())
         }).map_err(|e| anyhow!(e))?;
+        saved.extend(list.into_iter().map(|a| a.id));
     }
-    if count == 0 {
+    if saved.is_empty() {
         return Err(anyhow!("Kaynakta toplanma alanı kaydı bulunamadı (dosya biçimi değişmiş olabilir)"));
     }
     p.bytes(total, total);
-    p.message(format!("{count} toplanma alanı kaydedildi"));
+    p.message(format!("{} toplanma alanı kaydedildi", saved.len()));
     Ok(Outcome::Completed)
 }
 
@@ -1587,6 +1639,7 @@ pub fn import_pack(conn: &Connection, path: &std::path::Path) -> Result<Value> {
             insert_assembly(&tx, &a?)?;
             na += 1;
         }
+        fix_afad_provinces(&tx)?; // 1.4.1 ve öncesi betikle hazırlanmış paketlerde il yanlış
     }
     if has("pois") {
         let mut q = pack.prepare("SELECT id, category, name, il, address, phone, lat, lon, source, data_date FROM pois")?;
@@ -1691,6 +1744,77 @@ mod tests {
         assert_eq!(assembly_admin(&conn, Some("Kilis"), Some("Merkez")).unwrap(), vec!["Şeyhoğlu".to_string()]);
     }
 
+    /// Gerçek kayıtlardan kısaltıldı: Adana dosyasında Hatay, Şanlıurfa ve (kıyıda) Giresun alanları var;
+    /// Cilvegözü alanı birden çok mahallenin altında yineleniyor.
+    const AFAD_ADANA: &str = r#"{"Adana":{"ilceler":{
+        "ALADAĞ":{"mahalleler":{
+            "AKÖREN":{"toplanmaAlanlari":{"151429693":{"tesis_adi":"REYHANLI CİLVEGÖZÜ MAHALLESİ TOPLANMA ALANI","il_adi":"HATAY","sokak_adi":"ERTUĞRUL GAZİ","acik_adres":"CİLVEGÖZÜ MAHALLESİ ","ilce_adi":"REYHANLI","mahalle_adi":"CİLVEGÖZÜ","x":36.651081945337175,"y":36.24053988956001,"id":151429693}}},
+            "AKPINAR":{"toplanmaAlanlari":{"151429693":{"tesis_adi":"REYHANLI CİLVEGÖZÜ MAHALLESİ TOPLANMA ALANI","il_adi":"HATAY","sokak_adi":"3019.","acik_adres":"CİLVEGÖZÜ MAHALLESİ ","ilce_adi":"REYHANLI","mahalle_adi":"CİLVEGÖZÜ","x":36.651081945337175,"y":36.24053988956001,"id":151429693}}}}},
+        "TUFANBEYLİ":{"mahalleler":{"AYVAT":{"toplanmaAlanlari":{
+            "59188293":{"tesis_adi":"AKÇAKALE KENT PARKI","il_adi":"ŞANLIURFA","acik_adres":"Şanlıurfa ,Akçakale","ilce_adi":"AKÇAKALE","mahalle_adi":"FATİH SULTAN MEHMET","x":38.93329918276844,"y":36.71839758514354,"id":59188293},
+            "59168976":{"tesis_adi":"FINDIKLI","il_adi":"GİRESUN","acik_adres":"Giresun ,Keşap","ilce_adi":"KEŞAP","mahalle_adi":"FINDIKLI","x":38.52039737603915,"y":40.91737951916681,"id":59168976},
+            "59169201":{"tesis_adi":"CİNTAŞI","il_adi":null,"acik_adres":"Giresun ,Tirebolu","ilce_adi":"TİREBOLU","mahalle_adi":"CİNTAŞI","x":38.820501680550464,"y":41.0062618580008,"id":59169201}}}}}}}}"#;
+
+    fn assembly_provinces(conn: &Connection) -> Vec<(String, String, String)> {
+        let mut s = conn.prepare("SELECT id, il, il_f FROM assembly ORDER BY id").unwrap();
+        let v = s.query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?))).unwrap().map(|x| x.unwrap()).collect();
+        v
+    }
+
+    #[test]
+    fn afad_province_comes_from_the_area_not_the_queried_neighbourhood() {
+        let list = parse_afad_province(&serde_json::from_str(AFAD_ADANA).unwrap(), "2026-07-19");
+        let mut il: Vec<(&str, &str)> = list.iter().map(|a| (a.id.as_str(), a.il.as_str())).collect();
+        il.sort();
+        // yinelenen kimlik bir kez; il_adi yoksa koordinattan (kıyıdaki nokta dahil)
+        assert_eq!(il, [("afad-151429693", "Hatay"), ("afad-59168976", "Giresun"), ("afad-59169201", "Giresun"), ("afad-59188293", "Şanlıurfa")]);
+        for a in &list {
+            let code = places::province_code_at(a.lat, a.lon).unwrap();
+            assert_eq!(places::province(&code).unwrap().name, a.il, "{}", a.id);
+        }
+        // dosyadan içe aktarma da gerçekte saklanan sayıyı bildirir
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join("Adana.json");
+        std::fs::write(&p, AFAD_ADANA).unwrap();
+        let conn = crate::db::open_memory().unwrap();
+        assert_eq!(import_assembly_file(&conn, &p).unwrap(), 4);
+        assert_eq!(assembly_provinces(&conn).len(), 4);
+        assert!(assembly_search(&conn, Some("Adana"), None, None, None, 10).unwrap().is_empty());
+        assert_eq!(assembly_search(&conn, Some("hatay"), Some("reyhanlı"), None, None, 10).unwrap().len(), 1);
+    }
+
+    #[test]
+    fn afad_provinces_from_old_versions_are_repaired_once() {
+        let conn = crate::db::open_memory().unwrap();
+        let old = |id: &str, lat: f64, lon: f64, user_added: bool| Assembly {
+            id: id.into(),
+            il: "Adana".into(),
+            ilce: "Akçakale".into(),
+            mahalle: String::new(),
+            name: "Park".into(),
+            address: None,
+            lat,
+            lon,
+            source: "t".into(),
+            data_date: "2023-02-07".into(),
+            user_added,
+        };
+        for a in [old("afad-1", 36.7184, 38.9333, false), old("afad-2", 37.0, 35.32, false), old("user-1", 36.7184, 38.9333, true)] {
+            insert_assembly(&conn, &a).unwrap();
+        }
+        repair_afad_provinces(&conn).unwrap();
+        let il = |s: &str| s.to_string();
+        // yanlış il düzelir; doğru olan ve kullanıcının eklediği kayıt değişmez
+        assert_eq!(
+            assembly_provinces(&conn),
+            [(il("afad-1"), il("Şanlıurfa"), fold("Şanlıurfa")), (il("afad-2"), il("Adana"), il("adana")), (il("user-1"), il("Adana"), il("adana"))]
+        );
+        // düzeltme yalnızca bir kez çalışır
+        insert_assembly(&conn, &old("afad-1", 36.7184, 38.9333, false)).unwrap();
+        repair_afad_provinces(&conn).unwrap();
+        assert_eq!(assembly_provinces(&conn)[0].1, "Adana");
+    }
+
     #[test]
     fn parses_kandilli_line() {
         let t = "2026.12.12 21:23:28  37.6502   35.8522        5.0      -.-  1.9  -.-   CAMDERE-KOZAN (ADANA)                             İlksel\n";
@@ -1747,6 +1871,7 @@ mod tests {
                  INSERT INTO meta VALUES('format','eg-acil-turkiye-pack/1');
                  CREATE TABLE assembly(id TEXT PRIMARY KEY, il TEXT, ilce TEXT, mahalle TEXT, name TEXT, address TEXT, lat REAL, lon REAL, source TEXT, data_date TEXT);
                  INSERT INTO assembly VALUES('afad-1','Kahramanmaraş','Onikişubat','Şehit Abdullah Çavuş','Park Alanı',NULL,37.58,36.93,'AFAD','2026-01-01');
+                 INSERT INTO assembly VALUES('afad-2','Adana','Akçakale','','Akçakale Kent Parkı',NULL,36.7184,38.9333,'AFAD','2023-02-07');
                  CREATE TABLE pois(id TEXT PRIMARY KEY, category TEXT, name TEXT, il TEXT, address TEXT, phone TEXT, lat REAL, lon REAL, source TEXT, data_date TEXT);
                  INSERT INTO pois VALUES('osm-n1','pharmacy','Merkez Eczanesi','Düzce',NULL,NULL,40.84,31.16,'OSM','2026-01-01');
                  CREATE TABLE faults(name TEXT, slip TEXT, geometry TEXT, source TEXT);
@@ -1758,7 +1883,9 @@ mod tests {
         }
         let c = crate::db::open_memory().unwrap();
         let r = import_pack(&c, &pack).unwrap();
-        assert_eq!(r["assembly"], 1);
+        assert_eq!(r["assembly"], 2);
+        // eski betikle hazırlanmış paketteki yanlış il düzeltilir
+        assert_eq!(assembly_search(&c, Some("Şanlıurfa"), None, None, None, 10).unwrap().len(), 1);
         assert_eq!(r["pois"], 1);
         assert_eq!(r["faults"], 1);
         // Türkçe katlamalı arama paketle gelen kayıtları bulur

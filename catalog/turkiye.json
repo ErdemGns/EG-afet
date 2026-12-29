@@ -313,12 +313,12 @@
    "id": "data-assembly-afad",
    "kind": "dataset",
    "title": {
-    "tr": "AFAD toplanma alanları (deprem bölgesi 10 il)",
-    "en": "AFAD assembly areas (10 earthquake-zone provinces)"
+    "tr": "AFAD toplanma alanları (deprem bölgesi, kısmi)",
+    "en": "AFAD assembly areas (earthquake zone, partial)"
    },
    "description": {
-    "tr": "e-Devlet Acil Toplanma Alanı Sorgulama verisinin açık veri aynası: Adana, Adıyaman, Diyarbakır, Gaziantep, Hatay, Kahramanmaraş, Kilis, Malatya, Osmaniye, Şanlıurfa.",
-    "en": "Open mirror of the e-Devlet assembly area data for the 2023 earthquake region."
+    "tr": "e-Devlet Acil Toplanma Alanı Sorgulama verisinin açık veri aynası. En çok kayıt Hatay, Kahramanmaraş, Gaziantep, Şanlıurfa, Sivas ve Adıyaman’da; Adana’da kayıt yok, Osmaniye ve Diyarbakır’da birkaç kayıt var.",
+    "en": "Open mirror of the e-Devlet assembly area data. Most records are in Hatay, Kahramanmaraş, Gaziantep, Şanlıurfa, Sivas and Adıyaman; none in Adana and only a few in Osmaniye and Diyarbakır."
    },
    "source": "AFAD / e-Devlet — github.com/RKursatV/afad-toplanma-alani-acik-veri",
    "license": "Açık veri (kaynak gösterilerek)",
