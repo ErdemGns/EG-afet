@@ -1051,7 +1051,7 @@ dependencies = [
 
 [[package]]
 name = "eg-afet"
-version = "1.4.1"
+version = "1.4.2"
 dependencies = [
  "aes-gcm",
  "anyhow",

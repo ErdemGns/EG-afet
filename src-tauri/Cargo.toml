@@ -1,6 +1,6 @@
 [package]
 name = "eg-afet"
-version = "1.4.1"
+version = "1.4.2"
 description = "EG AFET - çevrimdışı acil durum bilgi ve hazırlık uygulaması"
 authors = ["EG ARGE MÜHENDİSLİK"]
 license = "MIT"

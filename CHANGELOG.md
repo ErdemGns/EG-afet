@@ -1,6 +1,6 @@
 # Sürüm notları
 
-## Yayımlanmadı
+## 1.4.2 – 2026-12-29
 
 ### Düzeltmeler
 - **AFAD toplanma alanları artık doğru ilde listeleniyor.** Alanlar, bulundukları il yerine kaynaktaki sorgu başlığının iliyle kaydediliyordu
