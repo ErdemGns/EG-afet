@@ -1,0 +1,38 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "EG AFET ana pencere izinleri (en az yetki)",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging",
+    "core:window:allow-is-maximized",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "dialog:allow-message",
+    "dialog:allow-ask",
+    "opener:allow-reveal-item-in-dir",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "https://muhendis.me" },
+        { "url": "https://muhendis.me/*" },
+        { "url": "mailto:*" },
+        { "url": "tel:*" },
+        { "url": "https://github.com/*" },
+        { "url": "https://www.afad.gov.tr/*" },
+        { "url": "https://www.turkiye.gov.tr/*" },
+        { "url": "https://huggingface.co/*" },
+        { "url": "https://www.kiwix.org/*" },
+        { "url": "https://www.openstreetmap.org/*" },
+        { "url": "https://protomaps.com/*" },
+        { "url": "https://data.ibb.gov.tr/*" },
+        { "url": "https://www.kizilay.org.tr/*" },
+        { "url": "https://meshtastic.org/*" }
+      ]
+    }
+  ]
+}

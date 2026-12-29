@@ -1,0 +1,338 @@
+{
+ "turkiye": [
+  {
+   "number": "112",
+   "tr": "Acil Çağrı Merkezi (ambulans, itfaiye, polis, jandarma, AFAD)",
+   "en": "Emergency Call Centre (ambulance, fire, police, gendarmerie, AFAD)"
+  },
+  {
+   "number": "122",
+   "tr": "AFAD (Alo AFAD)",
+   "en": "AFAD disaster helpline"
+  },
+  {
+   "number": "155",
+   "tr": "Polis İmdat (çoğu ilde 112'ye yönlendirilir)",
+   "en": "Police (routed to 112 in most provinces)"
+  },
+  {
+   "number": "156",
+   "tr": "Jandarma (çoğu ilde 112'ye yönlendirilir)",
+   "en": "Gendarmerie (routed to 112 in most provinces)"
+  },
+  {
+   "number": "110",
+   "tr": "İtfaiye (çoğu ilde 112'ye yönlendirilir)",
+   "en": "Fire brigade (routed to 112 in most provinces)"
+  },
+  {
+   "number": "158",
+   "tr": "Sahil Güvenlik",
+   "en": "Coast Guard"
+  },
+  {
+   "number": "177",
+   "tr": "Orman Yangını İhbar",
+   "en": "Forest fire report"
+  },
+  {
+   "number": "114",
+   "tr": "Zehir Danışma Merkezi (UZEM)",
+   "en": "Poison Information Centre"
+  },
+  {
+   "number": "184",
+   "tr": "SABİM – Sağlık Bakanlığı İletişim Merkezi",
+   "en": "Ministry of Health helpline"
+  },
+  {
+   "number": "186",
+   "tr": "Elektrik arıza",
+   "en": "Electricity faults"
+  },
+  {
+   "number": "187",
+   "tr": "Doğalgaz acil",
+   "en": "Natural gas emergency"
+  },
+  {
+   "number": "185",
+   "tr": "Su arıza",
+   "en": "Water faults"
+  },
+  {
+   "number": "183",
+   "tr": "Aile, kadın, çocuk ve engelli sosyal destek hattı",
+   "en": "Family, women, child and disability support line"
+  },
+  {
+   "number": "168",
+   "tr": "Kızılay Kan Merkezi",
+   "en": "Red Crescent blood centre"
+  }
+ ],
+ "world": [
+  {
+   "code": "EU",
+   "tr": "Avrupa Birliği",
+   "en": "European Union",
+   "numbers": "112"
+  },
+  {
+   "code": "US",
+   "tr": "ABD",
+   "en": "United States",
+   "numbers": "911"
+  },
+  {
+   "code": "CA",
+   "tr": "Kanada",
+   "en": "Canada",
+   "numbers": "911"
+  },
+  {
+   "code": "GB",
+   "tr": "Birleşik Krallık",
+   "en": "United Kingdom",
+   "numbers": "999 / 112"
+  },
+  {
+   "code": "DE",
+   "tr": "Almanya",
+   "en": "Germany",
+   "numbers": "112 (Polis 110)"
+  },
+  {
+   "code": "FR",
+   "tr": "Fransa",
+   "en": "France",
+   "numbers": "112 (SAMU 15, Polis 17, İtfaiye 18)"
+  },
+  {
+   "code": "NL",
+   "tr": "Hollanda",
+   "en": "Netherlands",
+   "numbers": "112"
+  },
+  {
+   "code": "BE",
+   "tr": "Belçika",
+   "en": "Belgium",
+   "numbers": "112"
+  },
+  {
+   "code": "AT",
+   "tr": "Avusturya",
+   "en": "Austria",
+   "numbers": "112 (Polis 133, Amb. 144)"
+  },
+  {
+   "code": "CH",
+   "tr": "İsviçre",
+   "en": "Switzerland",
+   "numbers": "112 (Polis 117, Amb. 144)"
+  },
+  {
+   "code": "IT",
+   "tr": "İtalya",
+   "en": "Italy",
+   "numbers": "112"
+  },
+  {
+   "code": "ES",
+   "tr": "İspanya",
+   "en": "Spain",
+   "numbers": "112"
+  },
+  {
+   "code": "GR",
+   "tr": "Yunanistan",
+   "en": "Greece",
+   "numbers": "112"
+  },
+  {
+   "code": "BG",
+   "tr": "Bulgaristan",
+   "en": "Bulgaria",
+   "numbers": "112"
+  },
+  {
+   "code": "RO",
+   "tr": "Romanya",
+   "en": "Romania",
+   "numbers": "112"
+  },
+  {
+   "code": "CY",
+   "tr": "Kıbrıs (KKTC)",
+   "en": "Northern Cyprus",
+   "numbers": "112 (Polis 155)"
+  },
+  {
+   "code": "AZ",
+   "tr": "Azerbaycan",
+   "en": "Azerbaijan",
+   "numbers": "112 (Polis 102, Amb. 103)"
+  },
+  {
+   "code": "GE",
+   "tr": "Gürcistan",
+   "en": "Georgia",
+   "numbers": "112"
+  },
+  {
+   "code": "RU",
+   "tr": "Rusya",
+   "en": "Russia",
+   "numbers": "112"
+  },
+  {
+   "code": "UA",
+   "tr": "Ukrayna",
+   "en": "Ukraine",
+   "numbers": "112 (Polis 102, Amb. 103)"
+  },
+  {
+   "code": "IR",
+   "tr": "İran",
+   "en": "Iran",
+   "numbers": "115 (Amb.), 110 (Polis), 125 (İtfaiye)"
+  },
+  {
+   "code": "IQ",
+   "tr": "Irak",
+   "en": "Iraq",
+   "numbers": "104 (Polis), 122 (Amb.)"
+  },
+  {
+   "code": "SY",
+   "tr": "Suriye",
+   "en": "Syria",
+   "numbers": "110 (Amb.), 112 (Polis), 113 (İtfaiye)"
+  },
+  {
+   "code": "SA",
+   "tr": "Suudi Arabistan",
+   "en": "Saudi Arabia",
+   "numbers": "911 / 997 (Amb.)"
+  },
+  {
+   "code": "AE",
+   "tr": "BAE",
+   "en": "United Arab Emirates",
+   "numbers": "999 (Polis), 998 (Amb.)"
+  },
+  {
+   "code": "QA",
+   "tr": "Katar",
+   "en": "Qatar",
+   "numbers": "999"
+  },
+  {
+   "code": "EG",
+   "tr": "Mısır",
+   "en": "Egypt",
+   "numbers": "122 (Polis), 123 (Amb.)"
+  },
+  {
+   "code": "IL",
+   "tr": "İsrail",
+   "en": "Israel",
+   "numbers": "100 (Polis), 101 (Amb.)"
+  },
+  {
+   "code": "JO",
+   "tr": "Ürdün",
+   "en": "Jordan",
+   "numbers": "911"
+  },
+  {
+   "code": "LB",
+   "tr": "Lübnan",
+   "en": "Lebanon",
+   "numbers": "112 (Polis), 140 (Amb.)"
+  },
+  {
+   "code": "IN",
+   "tr": "Hindistan",
+   "en": "India",
+   "numbers": "112"
+  },
+  {
+   "code": "PK",
+   "tr": "Pakistan",
+   "en": "Pakistan",
+   "numbers": "15 (Polis), 1122 (Kurtarma)"
+  },
+  {
+   "code": "CN",
+   "tr": "Çin",
+   "en": "China",
+   "numbers": "110 (Polis), 120 (Amb.), 119 (İtfaiye)"
+  },
+  {
+   "code": "JP",
+   "tr": "Japonya",
+   "en": "Japan",
+   "numbers": "110 (Polis), 119 (Amb./İtfaiye)"
+  },
+  {
+   "code": "KR",
+   "tr": "Güney Kore",
+   "en": "South Korea",
+   "numbers": "112 (Polis), 119 (Amb./İtfaiye)"
+  },
+  {
+   "code": "AU",
+   "tr": "Avustralya",
+   "en": "Australia",
+   "numbers": "000 (mobil 112)"
+  },
+  {
+   "code": "NZ",
+   "tr": "Yeni Zelanda",
+   "en": "New Zealand",
+   "numbers": "111"
+  },
+  {
+   "code": "BR",
+   "tr": "Brezilya",
+   "en": "Brazil",
+   "numbers": "190 (Polis), 192 (Amb.), 193 (İtfaiye)"
+  },
+  {
+   "code": "MX",
+   "tr": "Meksika",
+   "en": "Mexico",
+   "numbers": "911"
+  },
+  {
+   "code": "AR",
+   "tr": "Arjantin",
+   "en": "Argentina",
+   "numbers": "911 / 107 (Amb.)"
+  },
+  {
+   "code": "ZA",
+   "tr": "Güney Afrika",
+   "en": "South Africa",
+   "numbers": "10111 (Polis), 10177 (Amb.); mobil 112"
+  },
+  {
+   "code": "KZ",
+   "tr": "Kazakistan",
+   "en": "Kazakhstan",
+   "numbers": "112"
+  },
+  {
+   "code": "UZ",
+   "tr": "Özbekistan",
+   "en": "Uzbekistan",
+   "numbers": "112 (101 İtfaiye, 102 Polis, 103 Amb.)"
+  }
+ ],
+ "note": {
+  "tr": "Numaralar değişebilir; seyahat öncesi resmi kaynaklardan doğrulayın. Avrupa ve birçok ülkede 112 cep telefonundan ücretsiz çalışır.",
+  "en": "Numbers may change; verify with official sources before travel. In Europe and many countries 112 works free from mobile phones."
+ }
+}

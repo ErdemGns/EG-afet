@@ -1,0 +1,209 @@
+{
+ "source": "AFAD – Afet ve Acil Durum Çantası önerileri (afad.gov.tr) temel alınmıştır",
+ "items": [
+  {
+   "id": "water",
+   "title": {
+    "tr": "Su ve gıda",
+    "en": "Water and food"
+   },
+   "items": [
+    {
+     "id": "water",
+     "tr": "Kişi başı en az 3 günlük içme suyu (kişi/gün ~4 L)",
+     "en": "At least 3 days of drinking water per person (~4 L/person/day)"
+    },
+    {
+     "id": "food",
+     "tr": "Konserve, kuru gıda, bisküvi gibi bozulmayan yiyecekler (3 gün)",
+     "en": "Non-perishable food such as canned and dry food (3 days)"
+    },
+    {
+     "id": "opener",
+     "tr": "Konserve açacağı ve çakı",
+     "en": "Can opener and pocket knife"
+    },
+    {
+     "id": "babyfood",
+     "tr": "Bebek maması / özel beslenme ihtiyaçları",
+     "en": "Baby food / special dietary needs"
+    }
+   ]
+  },
+  {
+   "id": "health",
+   "title": {
+    "tr": "Sağlık ve hijyen",
+    "en": "Health and hygiene"
+   },
+   "items": [
+    {
+     "id": "firstaid",
+     "tr": "İlk yardım çantası",
+     "en": "First aid kit"
+    },
+    {
+     "id": "meds",
+     "tr": "Düzenli kullanılan ilaçlar ve reçete kopyaları",
+     "en": "Regular medication and prescription copies"
+    },
+    {
+     "id": "glasses",
+     "tr": "Yedek gözlük, işitme cihazı pili",
+     "en": "Spare glasses, hearing aid batteries"
+    },
+    {
+     "id": "hygiene",
+     "tr": "Islak mendil, tuvalet kâğıdı, hijyen ürünleri",
+     "en": "Wet wipes, toilet paper, hygiene products"
+    },
+    {
+     "id": "mask",
+     "tr": "Toz maskesi",
+     "en": "Dust mask"
+    },
+    {
+     "id": "bags",
+     "tr": "Çöp torbası ve kilitli poşetler",
+     "en": "Rubbish bags and zip-lock bags"
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "title": {
+    "tr": "Araç gereç",
+    "en": "Tools and equipment"
+   },
+   "items": [
+    {
+     "id": "flashlight",
+     "tr": "El feneri ve yedek piller",
+     "en": "Flashlight and spare batteries"
+    },
+    {
+     "id": "radio",
+     "tr": "Pilli veya dinamolu radyo",
+     "en": "Battery or hand-crank radio"
+    },
+    {
+     "id": "whistle",
+     "tr": "Düdük (enkaz altında yardım çağırmak için)",
+     "en": "Whistle (to call for help under debris)"
+    },
+    {
+     "id": "powerbank",
+     "tr": "Dolu powerbank ve telefon şarj kablosu",
+     "en": "Charged power bank and phone cable"
+    },
+    {
+     "id": "gloves",
+     "tr": "Kalın iş eldiveni",
+     "en": "Heavy work gloves"
+    },
+    {
+     "id": "multitool",
+     "tr": "Çok amaçlı alet, ip, koli bandı",
+     "en": "Multi-tool, rope, duct tape"
+    },
+    {
+     "id": "matches",
+     "tr": "Kibrit/çakmak (su geçirmez kapta)",
+     "en": "Matches/lighter (in waterproof container)"
+    }
+   ]
+  },
+  {
+   "id": "clothes",
+   "title": {
+    "tr": "Giysi ve barınma",
+    "en": "Clothing and shelter"
+   },
+   "items": [
+    {
+     "id": "clothes",
+     "tr": "Mevsime uygun yedek kıyafet, iç çamaşırı, çorap",
+     "en": "Seasonal spare clothes, underwear, socks"
+    },
+    {
+     "id": "shoes",
+     "tr": "Sağlam, kapalı ayakkabı",
+     "en": "Sturdy closed shoes"
+    },
+    {
+     "id": "blanket",
+     "tr": "Battaniye veya uyku tulumu, termal (acil durum) battaniye",
+     "en": "Blanket or sleeping bag, emergency thermal blanket"
+    },
+    {
+     "id": "raincoat",
+     "tr": "Yağmurluk",
+     "en": "Raincoat"
+    }
+   ]
+  },
+  {
+   "id": "docs",
+   "title": {
+    "tr": "Belgeler ve para",
+    "en": "Documents and money"
+   },
+   "items": [
+    {
+     "id": "ids",
+     "tr": "Kimlik, tapu, sigorta poliçesi fotokopileri (su geçirmez poşette)",
+     "en": "Copies of ID, deeds, insurance (in a waterproof bag)"
+    },
+    {
+     "id": "cash",
+     "tr": "Bir miktar nakit para",
+     "en": "Some cash"
+    },
+    {
+     "id": "contacts",
+     "tr": "Önemli telefon numaralarının yazılı listesi",
+     "en": "Written list of important phone numbers"
+    },
+    {
+     "id": "keys",
+     "tr": "Yedek ev ve araba anahtarı",
+     "en": "Spare house and car keys"
+    },
+    {
+     "id": "photos",
+     "tr": "Aile fotoğrafı (kaybolan yakınları tanıtmak için)",
+     "en": "Family photo (to identify missing relatives)"
+    }
+   ]
+  },
+  {
+   "id": "special",
+   "title": {
+    "tr": "Özel ihtiyaçlar",
+    "en": "Special needs"
+   },
+   "items": [
+    {
+     "id": "baby",
+     "tr": "Bebek bezi ve bebek bakım ürünleri",
+     "en": "Diapers and baby care items"
+    },
+    {
+     "id": "elderly",
+     "tr": "Yaşlı ve engelli bireyler için gerekli malzemeler",
+     "en": "Supplies for elderly and disabled people"
+    },
+    {
+     "id": "pets",
+     "tr": "Evcil hayvan maması, tasma, taşıma çantası",
+     "en": "Pet food, leash, carrier"
+    },
+    {
+     "id": "paper",
+     "tr": "Kâğıt, kalem, oyuncak / kitap (çocuklar için)",
+     "en": "Paper, pen, toys / books (for children)"
+    }
+   ]
+  }
+ ]
+}

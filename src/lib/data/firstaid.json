@@ -1,0 +1,110 @@
+{
+  "sources": [
+    { "id": "erc", "title": "European Resuscitation Council (ERC) Guidelines 2021 – First Aid & Basic Life Support", "url": "https://cprguidelines.eu" },
+    { "id": "ifrc", "title": "IFRC International First Aid, Resuscitation and Education Guidelines 2020", "url": "https://www.ifrc.org" },
+    { "id": "kizilay", "title": "Türk Kızılay – Temel İlk Yardım Eğitimi", "url": "https://www.kizilay.org.tr" },
+    { "id": "saglik", "title": "T.C. Sağlık Bakanlığı – İlk Yardım Yönetmeliği ve eğitim içerikleri", "url": "https://www.saglik.gov.tr" }
+  ],
+  "topics": [
+    {
+      "id": "cpr",
+      "title": { "tr": "Bilinç yok, solunum yok (Temel Yaşam Desteği)", "en": "Unresponsive, not breathing (Basic Life Support)" },
+      "steps": {
+        "tr": ["Ortam güvenliğini sağlayın; omuzlarından hafifçe sarsıp seslenin.", "Yanıt yoksa 112'yi arayın (hoparlöre alın), mümkünse OED (otomatik defibrilatör) istetin.", "Baş-çene pozisyonu verip en fazla 10 saniye normal solunumu kontrol edin.", "Solunum yoksa veya düzensiz/hırıltılıysa göğüs kemiğinin ortasına iki elinizle bası yapın: dakikada 100–120 hızda, 5–6 cm derinlikte.", "Eğitimliyseniz 30 bası – 2 kurtarıcı soluk; değilseniz yalnızca kesintisiz göğüs basısı yapın.", "OED gelince açın ve sesli talimatları uygulayın.", "Kişi normal soluyana ya da sağlık ekibi gelene kadar devam edin."],
+        "en": ["Make sure the scene is safe; tap the shoulders and shout.", "If no response call 112 (speaker on) and ask for an AED.", "Open the airway (head tilt–chin lift) and check for normal breathing for up to 10 seconds.", "If not breathing or only gasping, push hard in the centre of the chest: 100–120 per minute, 5–6 cm deep.", "If trained give 30 compressions : 2 rescue breaths; otherwise do continuous compressions only.", "When the AED arrives switch it on and follow the voice prompts.", "Continue until the person breathes normally or help takes over."]
+      },
+      "dont": { "tr": "Solunumu olmayan kişiyi yan yatırmayın; basılara gereksiz ara vermeyin.", "en": "Do not put a non-breathing person in the recovery position; minimise interruptions." },
+      "sources": ["erc", "kizilay"]
+    },
+    {
+      "id": "recovery",
+      "title": { "tr": "Bilinç yok, solunum var", "en": "Unresponsive but breathing" },
+      "steps": {
+        "tr": ["112'yi arayın.", "Kişiyi koma (derlenme) pozisyonuna, yan yatırın; baş hafif geride, ağız aşağı baksın.", "Solunumu düzenli aralıklarla kontrol edin; durursa Temel Yaşam Desteğine başlayın.", "Üşümemesi için üzerini örtün; ağızdan bir şey vermeyin."],
+        "en": ["Call 112.", "Place the person in the recovery position on their side, head tilted back, mouth downwards.", "Keep checking breathing; if it stops start Basic Life Support.", "Keep them warm; give nothing by mouth."]
+      },
+      "dont": { "tr": "Omurga yaralanması şüphesi varsa ve solunum yolu açıksa gereksiz hareket ettirmeyin.", "en": "If a spinal injury is suspected and the airway is open, avoid unnecessary movement." },
+      "sources": ["erc", "saglik"]
+    },
+    {
+      "id": "choking",
+      "title": { "tr": "Boğulma (soluk yolu tıkanması)", "en": "Choking" },
+      "steps": {
+        "tr": ["Kişi öksürebiliyorsa öksürmeye teşvik edin.", "Öksüremiyor, konuşamıyorsa: öne eğip kürek kemikleri arasına 5 kez sert vurun.", "Çıkmazsa 5 kez karın basısı (Heimlich) uygulayın: arkasına geçin, yumruğunuzu göbek ile göğüs kemiği arasına koyup içe-yukarı çekin.", "Tıkanma geçene kadar 5 sırt vuruşu – 5 karın basısını sürdürün.", "Bilinç kaybolursa 112'yi arayın ve Temel Yaşam Desteğine başlayın.", "Bebeklerde: yüzüstü kolunuza yatırıp 5 sırt vuruşu, sonra sırtüstü 5 göğüs basısı (iki parmakla)."],
+        "en": ["If the person can cough, encourage coughing.", "If they cannot cough or speak: lean them forward and give up to 5 firm back blows between the shoulder blades.", "If that fails give up to 5 abdominal thrusts: stand behind, fist between navel and breastbone, pull inwards and upwards.", "Alternate 5 back blows and 5 abdominal thrusts until cleared.", "If they become unresponsive call 112 and start Basic Life Support.", "Infants: 5 back blows face-down on your forearm, then 5 chest thrusts with two fingers face-up."]
+      },
+      "dont": { "tr": "Bebeklerde ve hamilelerde karın basısı uygulamayın (hamilede göğüs basısı yapılır). Karın basısı yapılan herkes doktora görünmelidir.", "en": "Do not give abdominal thrusts to infants or pregnant women (use chest thrusts). Anyone given abdominal thrusts should see a doctor." },
+      "sources": ["erc", "ifrc"]
+    },
+    {
+      "id": "bleeding",
+      "title": { "tr": "Ciddi kanama", "en": "Severe bleeding" },
+      "steps": {
+        "tr": ["Mümkünse eldiven veya poşetle kendinizi koruyun.", "Yaraya temiz bezle doğrudan ve sürekli bastırın (en az 10 dakika).", "Kan bezi geçerse çıkarmadan üstüne yeni bez ekleyip bastırmaya devam edin.", "Kol/bacakta durdurulamayan, hayatı tehdit eden kanamada eğitimliyseniz turnike uygulayın; uygulama saatini not edin.", "112'yi arayın; kişiyi sırtüstü yatırıp üzerini örtün (şok önlemi)."],
+        "en": ["Protect yourself with gloves or a plastic bag if possible.", "Apply firm, direct, continuous pressure with a clean cloth (at least 10 minutes).", "If blood soaks through, add more cloth on top without removing the first.", "For life-threatening limb bleeding that cannot be controlled, apply a tourniquet if trained; note the time.", "Call 112; lay the person down and keep them warm (shock prevention)."]
+      },
+      "dont": { "tr": "Yaraya saplanmış cismi çıkarmayın; etrafından bastırarak sabitleyin.", "en": "Do not remove an embedded object; pad around it and press around it." },
+      "sources": ["erc", "ifrc"]
+    },
+    {
+      "id": "burns",
+      "title": { "tr": "Yanıklar", "en": "Burns" },
+      "steps": {
+        "tr": ["Yanan bölgeyi en az 20 dakika ılık/serin akan suyla soğutun.", "Yüzük, saat gibi sıkıştırabilecek eşyaları şişmeden çıkarın.", "Yapışmamış giysileri çıkarın; yapışanları çekmeyin.", "Soğutma sonrası temiz streç film veya temiz, tüy bırakmayan bezle gevşekçe örtün.", "Geniş, derin, yüz/el/genital bölge yanıklarında ve çocuklarda 112'yi arayın."],
+        "en": ["Cool the burn under cool running water for at least 20 minutes.", "Remove rings, watches etc. before swelling starts.", "Remove clothing that is not stuck; never pull stuck clothing.", "After cooling cover loosely with cling film or a clean non-fluffy cloth.", "Call 112 for large, deep, face/hand/genital burns and for children."]
+      },
+      "dont": { "tr": "Buz, diş macunu, yoğurt, yağ sürmeyin; su toplamış kabarcıkları patlatmayın.", "en": "Do not apply ice, toothpaste, yoghurt or oil; do not burst blisters." },
+      "sources": ["erc", "kizilay"]
+    },
+    {
+      "id": "fracture",
+      "title": { "tr": "Kırık, çıkık, burkulma", "en": "Fractures, dislocations, sprains" },
+      "steps": {
+        "tr": ["Yaralı bölgeyi hareket ettirmeyin; bulunduğu pozisyonda destekleyin.", "Bir üst ve bir alt eklemi içine alacak şekilde atel (karton, tahta, dergi) ile sabitleyin.", "Açık kırıkta yarayı temiz bezle örtün, kemiği içeri itmeyin.", "Şişliği azaltmak için beze sarılı soğuk uygulama yapın (doğrudan buz değil).", "Parmak uçlarında dolaşımı (renk, ısı, his) kontrol edin."],
+        "en": ["Do not move the injured part; support it in the position found.", "Splint it including the joints above and below (cardboard, wood, magazine).", "For an open fracture cover the wound with a clean cloth; do not push the bone back.", "Apply a wrapped cold pack to reduce swelling (never ice directly).", "Check circulation in fingers/toes (colour, warmth, sensation)."]
+      },
+      "dont": { "tr": "Kırığı düzeltmeye çalışmayın. Boyun/sırt yaralanması şüphesinde kişiyi hareket ettirmeyin.", "en": "Do not try to straighten a fracture. Do not move someone with a suspected neck/back injury." },
+      "sources": ["ifrc", "kizilay"]
+    },
+    {
+      "id": "crush",
+      "title": { "tr": "Enkaz altında kalma / ezilme", "en": "Trapped under debris / crush injury" },
+      "steps": {
+        "tr": ["Kendi güvenliğiniz önce gelir; artçı sarsıntı ve çökme riskine karşı dikkatli olun.", "112 ve AFAD'a (122) kişinin yerini ve ne kadar süredir sıkıştığını bildirin.", "Uzun süreli ezilmelerde kurtarma, ezilme sendromu (crush) riski nedeniyle mümkünse sağlık ekibiyle birlikte yapılmalıdır.", "Kişiyle konuşun, sakinleştirin; ulaşabiliyorsanız kanamaları bastırarak durdurun.", "Kurtarılan kişiyi sıcak tutun ve sağlık ekibine teslim edin."],
+        "en": ["Your own safety comes first: beware of aftershocks and collapse.", "Tell 112 / AFAD (122) the location and how long the person has been trapped.", "For prolonged crush, rescue should ideally be done together with medical teams because of crush syndrome risk.", "Talk to and reassure the person; if reachable, control bleeding with pressure.", "Keep the rescued person warm and hand over to medical teams."]
+      },
+      "dont": { "tr": "Enkaza bilinçsizce girmeyin; dengesiz molozu çekip başka çökme yaratmayın.", "en": "Do not enter debris without training; do not pull unstable rubble that may cause further collapse." },
+      "sources": ["ifrc", "saglik"]
+    },
+    {
+      "id": "shock",
+      "title": { "tr": "Şok", "en": "Shock" },
+      "steps": {
+        "tr": ["Belirtiler: soluk, soğuk ve terli cilt, hızlı ve zayıf nabız, huzursuzluk, bilinç bulanıklığı.", "112'yi arayın; görünen kanamayı durdurun.", "Kişiyi sırtüstü yatırın ve üzerini örtün; travma yoksa bacaklar hafif yükseltilebilir.", "Yiyecek ve içecek vermeyin; bilinç ve solunumu izleyin."],
+        "en": ["Signs: pale, cold, sweaty skin, fast weak pulse, restlessness, confusion.", "Call 112; control any visible bleeding.", "Lay the person on their back and keep them warm; if no injury, legs may be slightly raised.", "Give nothing to eat or drink; monitor consciousness and breathing."]
+      },
+      "dont": { "tr": "Kişiyi yalnız bırakmayın.", "en": "Do not leave the person alone." },
+      "sources": ["erc", "kizilay"]
+    },
+    {
+      "id": "hypothermia",
+      "title": { "tr": "Soğuk çarpması (hipotermi) ve sıcak çarpması", "en": "Hypothermia and heat stroke" },
+      "steps": {
+        "tr": ["Hipotermi: kişiyi soğuktan uzaklaştırın, ıslak giysileri değiştirin, battaniye/folyo ile sarın; bilinçliyse sıcak, şekerli içecek verin.", "Hipotermide kişiyi yavaşça ısıtın ve nazikçe taşıyın; 112'yi arayın.", "Sıcak çarpması (yüksek ateş, kafa karışıklığı, kızarık sıcak cilt): gölgeye alın, giysileri gevşetin, vücudu su ile ıslatıp yelpazeleyin, 112'yi arayın.", "Bilinci yerindeyse küçük yudumlarla serin su verin."],
+        "en": ["Hypothermia: move out of the cold, replace wet clothes, wrap in blankets/foil; if conscious give warm sweet drinks.", "Rewarm gradually and handle gently; call 112.", "Heat stroke (high temperature, confusion, hot red skin): move to shade, loosen clothes, wet the body and fan, call 112.", "If fully conscious give small sips of cool water."]
+      },
+      "dont": { "tr": "Hipotermide alkol vermeyin ve kol-bacakları ovalamayın.", "en": "In hypothermia do not give alcohol or rub the limbs." },
+      "sources": ["ifrc", "kizilay"]
+    },
+    {
+      "id": "seizure",
+      "title": { "tr": "Nöbet (sara)", "en": "Seizure" },
+      "steps": {
+        "tr": ["Çevredeki sert cisimleri uzaklaştırın, başının altına yumuşak bir şey koyun.", "Nöbetin başlama saatini not edin.", "Nöbet bitince solunumu kontrol edip koma pozisyonuna getirin.", "5 dakikadan uzun süren, tekrarlayan nöbette, yaralanmada veya ilk nöbette 112'yi arayın."],
+        "en": ["Move hard objects away and cushion the head.", "Note the time the seizure started.", "When it stops check breathing and place in the recovery position.", "Call 112 if it lasts more than 5 minutes, repeats, causes injury or is a first seizure."]
+      },
+      "dont": { "tr": "Ağzına bir şey sokmayın, kişiyi zorla tutmayın.", "en": "Do not put anything in the mouth or restrain the person." },
+      "sources": ["erc", "saglik"]
+    }
+  ]
+}

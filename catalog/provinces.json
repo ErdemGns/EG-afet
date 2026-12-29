@@ -1,0 +1,1154 @@
+{
+ "bbox": [
+  25.5,
+  35.8,
+  44.9,
+  42.2
+ ],
+ "regions": {
+  "marmara": "Marmara",
+  "ege": "Ege",
+  "akdeniz": "Akdeniz",
+  "icanadolu": "İç Anadolu",
+  "karadeniz": "Karadeniz",
+  "dogu": "Doğu Anadolu",
+  "guneydogu": "Güneydoğu Anadolu"
+ },
+ "provinces": [
+  {
+   "code": "01",
+   "name": "Adana",
+   "lat": 37.0,
+   "lon": 35.32,
+   "region": "akdeniz",
+   "bbox": [
+    34.75,
+    36.519,
+    36.43,
+    38.425
+   ],
+   "area_km2": 13716
+  },
+  {
+   "code": "02",
+   "name": "Adıyaman",
+   "lat": 37.76,
+   "lon": 38.28,
+   "region": "guneydogu",
+   "bbox": [
+    37.416,
+    37.39,
+    39.283,
+    38.23
+   ],
+   "area_km2": 7449
+  },
+  {
+   "code": "03",
+   "name": "Afyonkarahisar",
+   "lat": 38.76,
+   "lon": 30.54,
+   "region": "ege",
+   "bbox": [
+    29.639,
+    37.757,
+    31.752,
+    39.287
+   ],
+   "area_km2": 14006
+  },
+  {
+   "code": "04",
+   "name": "Ağrı",
+   "lat": 39.72,
+   "lon": 43.05,
+   "region": "dogu",
+   "bbox": [
+    42.259,
+    38.911,
+    44.507,
+    40.022
+   ],
+   "area_km2": 11346
+  },
+  {
+   "code": "05",
+   "name": "Amasya",
+   "lat": 40.65,
+   "lon": 35.83,
+   "region": "karadeniz",
+   "bbox": [
+    34.959,
+    40.213,
+    36.532,
+    41.098
+   ],
+   "area_km2": 5637
+  },
+  {
+   "code": "06",
+   "name": "Ankara",
+   "lat": 39.93,
+   "lon": 32.86,
+   "region": "icanadolu",
+   "bbox": [
+    30.816,
+    38.642,
+    33.905,
+    40.774
+   ],
+   "area_km2": 25679
+  },
+  {
+   "code": "07",
+   "name": "Antalya",
+   "lat": 36.89,
+   "lon": 30.71,
+   "region": "akdeniz",
+   "bbox": [
+    29.242,
+    36.073,
+    32.644,
+    37.446
+   ],
+   "area_km2": 20369
+  },
+  {
+   "code": "08",
+   "name": "Artvin",
+   "lat": 41.18,
+   "lon": 41.82,
+   "region": "karadeniz",
+   "bbox": [
+    41.109,
+    40.537,
+    42.612,
+    41.545
+   ],
+   "area_km2": 7376
+  },
+  {
+   "code": "09",
+   "name": "Aydın",
+   "lat": 37.85,
+   "lon": 27.84,
+   "region": "ege",
+   "bbox": [
+    26.98,
+    37.303,
+    28.924,
+    38.149
+   ],
+   "area_km2": 8104
+  },
+  {
+   "code": "10",
+   "name": "Balıkesir",
+   "lat": 39.65,
+   "lon": 27.88,
+   "region": "marmara",
+   "bbox": [
+    26.505,
+    39.052,
+    29.02,
+    40.688
+   ],
+   "area_km2": 14595
+  },
+  {
+   "code": "11",
+   "name": "Bilecik",
+   "lat": 40.14,
+   "lon": 29.98,
+   "region": "marmara",
+   "bbox": [
+    29.701,
+    39.64,
+    30.682,
+    40.571
+   ],
+   "area_km2": 4162
+  },
+  {
+   "code": "12",
+   "name": "Bingöl",
+   "lat": 38.88,
+   "lon": 40.5,
+   "region": "dogu",
+   "bbox": [
+    39.915,
+    38.457,
+    41.286,
+    39.585
+   ],
+   "area_km2": 8269
+  },
+  {
+   "code": "13",
+   "name": "Bitlis",
+   "lat": 38.4,
+   "lon": 42.11,
+   "region": "dogu",
+   "bbox": [
+    41.474,
+    37.949,
+    43.219,
+    39.044
+   ],
+   "area_km2": 8365
+  },
+  {
+   "code": "14",
+   "name": "Bolu",
+   "lat": 40.74,
+   "lon": 31.61,
+   "region": "karadeniz",
+   "bbox": [
+    30.545,
+    40.078,
+    32.616,
+    41.069
+   ],
+   "area_km2": 8217
+  },
+  {
+   "code": "15",
+   "name": "Burdur",
+   "lat": 37.72,
+   "lon": 30.29,
+   "region": "akdeniz",
+   "bbox": [
+    29.306,
+    36.778,
+    30.934,
+    37.866
+   ],
+   "area_km2": 7346
+  },
+  {
+   "code": "16",
+   "name": "Bursa",
+   "lat": 40.19,
+   "lon": 29.06,
+   "region": "marmara",
+   "bbox": [
+    28.087,
+    39.574,
+    29.93,
+    40.634
+   ],
+   "area_km2": 10816
+  },
+  {
+   "code": "17",
+   "name": "Çanakkale",
+   "lat": 40.15,
+   "lon": 26.41,
+   "region": "marmara",
+   "bbox": [
+    25.645,
+    39.433,
+    27.569,
+    40.782
+   ],
+   "area_km2": 9823
+  },
+  {
+   "code": "18",
+   "name": "Çankırı",
+   "lat": 40.6,
+   "lon": 33.62,
+   "region": "icanadolu",
+   "bbox": [
+    32.549,
+    40.235,
+    34.186,
+    41.109
+   ],
+   "area_km2": 7629
+  },
+  {
+   "code": "19",
+   "name": "Çorum",
+   "lat": 40.55,
+   "lon": 34.95,
+   "region": "karadeniz",
+   "bbox": [
+    33.941,
+    39.919,
+    35.551,
+    41.371
+   ],
+   "area_km2": 12543
+  },
+  {
+   "code": "20",
+   "name": "Denizli",
+   "lat": 37.78,
+   "lon": 29.09,
+   "region": "ege",
+   "bbox": [
+    28.549,
+    36.862,
+    30.113,
+    38.494
+   ],
+   "area_km2": 11969
+  },
+  {
+   "code": "21",
+   "name": "Diyarbakır",
+   "lat": 37.91,
+   "lon": 40.24,
+   "region": "guneydogu",
+   "bbox": [
+    39.087,
+    37.486,
+    41.387,
+    38.735
+   ],
+   "area_km2": 15181
+  },
+  {
+   "code": "22",
+   "name": "Edirne",
+   "lat": 41.68,
+   "lon": 26.56,
+   "region": "marmara",
+   "bbox": [
+    26.016,
+    40.57,
+    27.046,
+    42.023
+   ],
+   "area_km2": 6227
+  },
+  {
+   "code": "23",
+   "name": "Elazığ",
+   "lat": 38.68,
+   "lon": 39.22,
+   "region": "dogu",
+   "bbox": [
+    38.337,
+    38.22,
+    40.355,
+    39.211
+   ],
+   "area_km2": 9181
+  },
+  {
+   "code": "24",
+   "name": "Erzincan",
+   "lat": 39.75,
+   "lon": 39.49,
+   "region": "dogu",
+   "bbox": [
+    38.257,
+    38.989,
+    40.776,
+    40.103
+   ],
+   "area_km2": 11717
+  },
+  {
+   "code": "25",
+   "name": "Erzurum",
+   "lat": 39.9,
+   "lon": 41.27,
+   "region": "dogu",
+   "bbox": [
+    40.226,
+    39.132,
+    42.64,
+    41.011
+   ],
+   "area_km2": 25001
+  },
+  {
+   "code": "26",
+   "name": "Eskişehir",
+   "lat": 39.78,
+   "lon": 30.52,
+   "region": "icanadolu",
+   "bbox": [
+    29.968,
+    39.02,
+    32.032,
+    40.207
+   ],
+   "area_km2": 13996
+  },
+  {
+   "code": "27",
+   "name": "Gaziantep",
+   "lat": 37.07,
+   "lon": 37.38,
+   "region": "guneydogu",
+   "bbox": [
+    36.423,
+    36.686,
+    38.101,
+    37.547
+   ],
+   "area_km2": 6808
+  },
+  {
+   "code": "28",
+   "name": "Giresun",
+   "lat": 40.91,
+   "lon": 38.39,
+   "region": "karadeniz",
+   "bbox": [
+    37.94,
+    40.026,
+    39.202,
+    41.099
+   ],
+   "area_km2": 6977
+  },
+  {
+   "code": "29",
+   "name": "Gümüşhane",
+   "lat": 40.46,
+   "lon": 39.48,
+   "region": "karadeniz",
+   "bbox": [
+    38.731,
+    39.816,
+    40.123,
+    40.857
+   ],
+   "area_km2": 6690
+  },
+  {
+   "code": "30",
+   "name": "Hakkari",
+   "lat": 37.58,
+   "lon": 43.74,
+   "region": "dogu",
+   "bbox": [
+    43.286,
+    36.943,
+    44.835,
+    37.831
+   ],
+   "area_km2": 7073
+  },
+  {
+   "code": "31",
+   "name": "Hatay",
+   "lat": 36.2,
+   "lon": 36.16,
+   "region": "akdeniz",
+   "bbox": [
+    35.76,
+    35.788,
+    36.716,
+    37.028
+   ],
+   "area_km2": 5550
+  },
+  {
+   "code": "32",
+   "name": "Isparta",
+   "lat": 37.76,
+   "lon": 30.55,
+   "region": "akdeniz",
+   "bbox": [
+    30.073,
+    37.322,
+    31.559,
+    38.529
+   ],
+   "area_km2": 8692
+  },
+  {
+   "code": "33",
+   "name": "Mersin",
+   "lat": 36.81,
+   "lon": 34.64,
+   "region": "akdeniz",
+   "bbox": [
+    32.491,
+    35.997,
+    35.172,
+    37.456
+   ],
+   "area_km2": 16182
+  },
+  {
+   "code": "34",
+   "name": "İstanbul",
+   "lat": 41.01,
+   "lon": 28.98,
+   "region": "marmara",
+   "bbox": [
+    27.951,
+    40.771,
+    29.979,
+    41.611
+   ],
+   "area_km2": 5468
+  },
+  {
+   "code": "35",
+   "name": "İzmir",
+   "lat": 38.42,
+   "lon": 27.14,
+   "region": "ege",
+   "bbox": [
+    26.188,
+    37.795,
+    28.513,
+    39.405
+   ],
+   "area_km2": 11999
+  },
+  {
+   "code": "36",
+   "name": "Kars",
+   "lat": 40.6,
+   "lon": 43.1,
+   "region": "dogu",
+   "bbox": [
+    42.081,
+    39.915,
+    43.768,
+    41.116
+   ],
+   "area_km2": 10290
+  },
+  {
+   "code": "37",
+   "name": "Kastamonu",
+   "lat": 41.38,
+   "lon": 33.78,
+   "region": "karadeniz",
+   "bbox": [
+    32.727,
+    40.8,
+    34.627,
+    42.04
+   ],
+   "area_km2": 13155
+  },
+  {
+   "code": "38",
+   "name": "Kayseri",
+   "lat": 38.73,
+   "lon": 35.48,
+   "region": "icanadolu",
+   "bbox": [
+    34.827,
+    37.671,
+    36.98,
+    39.342
+   ],
+   "area_km2": 17221
+  },
+  {
+   "code": "39",
+   "name": "Kırklareli",
+   "lat": 41.73,
+   "lon": 27.22,
+   "region": "marmara",
+   "bbox": [
+    26.864,
+    41.197,
+    28.167,
+    42.125
+   ],
+   "area_km2": 6378
+  },
+  {
+   "code": "40",
+   "name": "Kırşehir",
+   "lat": 39.15,
+   "lon": 34.16,
+   "region": "icanadolu",
+   "bbox": [
+    33.386,
+    38.8,
+    34.725,
+    39.819
+   ],
+   "area_km2": 6588
+  },
+  {
+   "code": "41",
+   "name": "Kocaeli",
+   "lat": 40.77,
+   "lon": 29.92,
+   "region": "marmara",
+   "bbox": [
+    29.313,
+    40.505,
+    30.387,
+    41.237
+   ],
+   "area_km2": 3430
+  },
+  {
+   "code": "42",
+   "name": "Konya",
+   "lat": 37.87,
+   "lon": 32.48,
+   "region": "icanadolu",
+   "bbox": [
+    31.239,
+    36.731,
+    34.457,
+    39.325
+   ],
+   "area_km2": 40887
+  },
+  {
+   "code": "43",
+   "name": "Kütahya",
+   "lat": 39.42,
+   "lon": 29.98,
+   "region": "ege",
+   "bbox": [
+    28.589,
+    38.771,
+    30.466,
+    39.899
+   ],
+   "area_km2": 11825
+  },
+  {
+   "code": "44",
+   "name": "Malatya",
+   "lat": 38.35,
+   "lon": 38.31,
+   "region": "dogu",
+   "bbox": [
+    37.241,
+    37.847,
+    39.171,
+    39.173
+   ],
+   "area_km2": 12315
+  },
+  {
+   "code": "45",
+   "name": "Manisa",
+   "lat": 38.61,
+   "lon": 27.43,
+   "region": "ege",
+   "bbox": [
+    27.093,
+    38.065,
+    29.156,
+    39.427
+   ],
+   "area_km2": 13257
+  },
+  {
+   "code": "46",
+   "name": "Kahramanmaraş",
+   "lat": 37.58,
+   "lon": 36.94,
+   "region": "akdeniz",
+   "bbox": [
+    36.181,
+    37.161,
+    37.772,
+    38.606
+   ],
+   "area_km2": 14294
+  },
+  {
+   "code": "47",
+   "name": "Mardin",
+   "lat": 37.31,
+   "lon": 40.73,
+   "region": "guneydogu",
+   "bbox": [
+    39.865,
+    36.891,
+    41.917,
+    37.756
+   ],
+   "area_km2": 8627
+  },
+  {
+   "code": "48",
+   "name": "Muğla",
+   "lat": 37.22,
+   "lon": 28.36,
+   "region": "ege",
+   "bbox": [
+    27.129,
+    36.273,
+    29.792,
+    37.621
+   ],
+   "area_km2": 12592
+  },
+  {
+   "code": "49",
+   "name": "Muş",
+   "lat": 38.74,
+   "lon": 41.49,
+   "region": "dogu",
+   "bbox": [
+    41.084,
+    38.463,
+    42.733,
+    39.558
+   ],
+   "area_km2": 8816
+  },
+  {
+   "code": "50",
+   "name": "Nevşehir",
+   "lat": 38.62,
+   "lon": 34.71,
+   "region": "icanadolu",
+   "bbox": [
+    34.219,
+    38.261,
+    35.186,
+    39.404
+   ],
+   "area_km2": 5484
+  },
+  {
+   "code": "51",
+   "name": "Niğde",
+   "lat": 37.97,
+   "lon": 34.68,
+   "region": "icanadolu",
+   "bbox": [
+    33.956,
+    37.311,
+    35.331,
+    38.409
+   ],
+   "area_km2": 7295
+  },
+  {
+   "code": "52",
+   "name": "Ordu",
+   "lat": 40.98,
+   "lon": 37.88,
+   "region": "karadeniz",
+   "bbox": [
+    36.662,
+    40.306,
+    38.136,
+    41.168
+   ],
+   "area_km2": 5793
+  },
+  {
+   "code": "53",
+   "name": "Rize",
+   "lat": 41.02,
+   "lon": 40.52,
+   "region": "karadeniz",
+   "bbox": [
+    40.31,
+    40.496,
+    41.396,
+    41.344
+   ],
+   "area_km2": 3842
+  },
+  {
+   "code": "54",
+   "name": "Sakarya",
+   "lat": 40.78,
+   "lon": 30.4,
+   "region": "marmara",
+   "bbox": [
+    29.947,
+    40.266,
+    31.032,
+    41.199
+   ],
+   "area_km2": 4826
+  },
+  {
+   "code": "55",
+   "name": "Samsun",
+   "lat": 41.29,
+   "lon": 36.33,
+   "region": "karadeniz",
+   "bbox": [
+    34.859,
+    40.802,
+    37.19,
+    41.758
+   ],
+   "area_km2": 9660
+  },
+  {
+   "code": "56",
+   "name": "Siirt",
+   "lat": 37.93,
+   "lon": 41.94,
+   "region": "guneydogu",
+   "bbox": [
+    41.342,
+    37.562,
+    42.905,
+    38.287
+   ],
+   "area_km2": 5531
+  },
+  {
+   "code": "57",
+   "name": "Sinop",
+   "lat": 42.03,
+   "lon": 35.15,
+   "region": "karadeniz",
+   "bbox": [
+    34.204,
+    41.182,
+    35.498,
+    42.118
+   ],
+   "area_km2": 5635
+  },
+  {
+   "code": "58",
+   "name": "Sivas",
+   "lat": 39.75,
+   "lon": 37.02,
+   "region": "icanadolu",
+   "bbox": [
+    35.834,
+    38.517,
+    38.792,
+    40.573
+   ],
+   "area_km2": 28632
+  },
+  {
+   "code": "59",
+   "name": "Tekirdağ",
+   "lat": 40.98,
+   "lon": 27.51,
+   "region": "marmara",
+   "bbox": [
+    26.673,
+    40.518,
+    28.164,
+    41.63
+   ],
+   "area_km2": 6206
+  },
+  {
+   "code": "60",
+   "name": "Tokat",
+   "lat": 40.31,
+   "lon": 36.55,
+   "region": "karadeniz",
+   "bbox": [
+    35.413,
+    39.873,
+    37.685,
+    40.93
+   ],
+   "area_km2": 10060
+  },
+  {
+   "code": "61",
+   "name": "Trabzon",
+   "lat": 41.0,
+   "lon": 39.72,
+   "region": "karadeniz",
+   "bbox": [
+    39.103,
+    40.494,
+    40.527,
+    41.128
+   ],
+   "area_km2": 4678
+  },
+  {
+   "code": "62",
+   "name": "Tunceli",
+   "lat": 39.11,
+   "lon": 39.55,
+   "region": "dogu",
+   "bbox": [
+    38.712,
+    38.743,
+    40.424,
+    39.635
+   ],
+   "area_km2": 7622
+  },
+  {
+   "code": "63",
+   "name": "Şanlıurfa",
+   "lat": 37.16,
+   "lon": 38.79,
+   "region": "guneydogu",
+   "bbox": [
+    37.815,
+    36.649,
+    40.258,
+    38.041
+   ],
+   "area_km2": 19291
+  },
+  {
+   "code": "64",
+   "name": "Uşak",
+   "lat": 38.68,
+   "lon": 29.41,
+   "region": "ege",
+   "bbox": [
+    28.734,
+    38.146,
+    30.054,
+    38.955
+   ],
+   "area_km2": 5579
+  },
+  {
+   "code": "65",
+   "name": "Van",
+   "lat": 38.5,
+   "lon": 43.38,
+   "region": "dogu",
+   "bbox": [
+    42.642,
+    37.7,
+    44.533,
+    39.391
+   ],
+   "area_km2": 20754
+  },
+  {
+   "code": "66",
+   "name": "Yozgat",
+   "lat": 39.82,
+   "lon": 34.81,
+   "region": "icanadolu",
+   "bbox": [
+    34.041,
+    38.966,
+    36.188,
+    40.275
+   ],
+   "area_km2": 13446
+  },
+  {
+   "code": "67",
+   "name": "Zonguldak",
+   "lat": 41.45,
+   "lon": 31.79,
+   "region": "karadeniz",
+   "bbox": [
+    31.273,
+    40.987,
+    32.315,
+    41.61
+   ],
+   "area_km2": 3180
+  },
+  {
+   "code": "68",
+   "name": "Aksaray",
+   "lat": 38.37,
+   "lon": 34.03,
+   "region": "icanadolu",
+   "bbox": [
+    33.151,
+    37.96,
+    34.521,
+    39.071
+   ],
+   "area_km2": 7837
+  },
+  {
+   "code": "69",
+   "name": "Bayburt",
+   "lat": 40.26,
+   "lon": 40.23,
+   "region": "karadeniz",
+   "bbox": [
+    39.643,
+    39.911,
+    40.731,
+    40.588
+   ],
+   "area_km2": 3600
+  },
+  {
+   "code": "70",
+   "name": "Karaman",
+   "lat": 37.18,
+   "lon": 33.22,
+   "region": "icanadolu",
+   "bbox": [
+    32.45,
+    36.432,
+    34.279,
+    37.582
+   ],
+   "area_km2": 8549
+  },
+  {
+   "code": "71",
+   "name": "Kırıkkale",
+   "lat": 39.85,
+   "lon": 33.51,
+   "region": "icanadolu",
+   "bbox": [
+    33.166,
+    39.375,
+    34.228,
+    40.355
+   ],
+   "area_km2": 4777
+  },
+  {
+   "code": "72",
+   "name": "Batman",
+   "lat": 37.88,
+   "lon": 41.13,
+   "region": "guneydogu",
+   "bbox": [
+    40.966,
+    37.474,
+    41.841,
+    38.571
+   ],
+   "area_km2": 4573
+  },
+  {
+   "code": "73",
+   "name": "Şırnak",
+   "lat": 37.52,
+   "lon": 42.46,
+   "region": "guneydogu",
+   "bbox": [
+    41.525,
+    37.085,
+    43.519,
+    37.79
+   ],
+   "area_km2": 7246
+  },
+  {
+   "code": "74",
+   "name": "Bartın",
+   "lat": 41.63,
+   "lon": 32.34,
+   "region": "karadeniz",
+   "bbox": [
+    32.075,
+    41.283,
+    32.959,
+    41.869
+   ],
+   "area_km2": 2384
+  },
+  {
+   "code": "75",
+   "name": "Ardahan",
+   "lat": 41.11,
+   "lon": 42.7,
+   "region": "dogu",
+   "bbox": [
+    42.296,
+    40.609,
+    43.494,
+    41.62
+   ],
+   "area_km2": 4940
+  },
+  {
+   "code": "76",
+   "name": "Iğdır",
+   "lat": 39.92,
+   "lon": 44.05,
+   "region": "dogu",
+   "bbox": [
+    43.264,
+    39.607,
+    44.838,
+    40.152
+   ],
+   "area_km2": 3584
+  },
+  {
+   "code": "77",
+   "name": "Yalova",
+   "lat": 40.66,
+   "lon": 29.27,
+   "region": "marmara",
+   "bbox": [
+    28.76,
+    40.436,
+    29.578,
+    40.763
+   ],
+   "area_km2": 789
+  },
+  {
+   "code": "78",
+   "name": "Karabük",
+   "lat": 41.2,
+   "lon": 32.62,
+   "region": "karadeniz",
+   "bbox": [
+    31.954,
+    40.805,
+    33.157,
+    41.608
+   ],
+   "area_km2": 4187
+  },
+  {
+   "code": "79",
+   "name": "Kilis",
+   "lat": 36.72,
+   "lon": 37.12,
+   "region": "guneydogu",
+   "bbox": [
+    36.692,
+    36.613,
+    37.593,
+    37.055
+   ],
+   "area_km2": 1397
+  },
+  {
+   "code": "80",
+   "name": "Osmaniye",
+   "lat": 37.07,
+   "lon": 36.25,
+   "region": "akdeniz",
+   "bbox": [
+    35.856,
+    36.91,
+    36.717,
+    37.77
+   ],
+   "area_km2": 3356
+  },
+  {
+   "code": "81",
+   "name": "Düzce",
+   "lat": 40.84,
+   "lon": 31.16,
+   "region": "karadeniz",
+   "bbox": [
+    30.802,
+    40.603,
+    31.874,
+    41.136
+   ],
+   "area_km2": 2613
+  }
+ ],
+ "bbox_source": "geoBoundaries gbOpen TUR ADM1 (OpenStreetMap, CC BY-SA)"
+}

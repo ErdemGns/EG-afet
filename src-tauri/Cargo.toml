@@ -1,0 +1,59 @@
+[package]
+name = "eg-afet"
+version = "1.4.1"
+description = "EG AFET - çevrimdışı acil durum bilgi ve hazırlık uygulaması"
+authors = ["EG ARGE MÜHENDİSLİK"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "eg_afet_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+aes-gcm = "0.10.3"
+anyhow = "1.0.105"
+argon2 = "0.5.3"
+base64 = "0.22"
+chrono = { version = "0.4.46", features = ["serde"] }
+encoding_rs = "0.8.35"
+flate2 = "1.1.11"
+futures-util = "0.3.34"
+hex = "0.4.3"
+include_dir = "0.7.4"
+md-5 = "0.10.6"
+pdf-extract = "0.12.1"
+rand = "0.9.5"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "json", "http2"] }
+roxmltree = "0.21.3"
+rusqlite = { version = "0.40.2", features = ["bundled", "functions"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.10.9"
+sysinfo = "0.36.1"
+tar = "0.4.46"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tokio = { version = "1.53.4", features = ["rt-multi-thread", "macros", "fs", "io-util", "sync", "time", "process", "net"] }
+url = "2.5.9"
+zip = "4.2.0"
+zstd = "0.14.5"
+
+[target.'cfg(windows)'.dependencies]
+# PDF olarak kaydetme (WebView2 PrintToPdf); sürümler tauri/wry ile aynı olmalı
+webview2-com = "0.39"
+windows-core = "0.62"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+
+[dev-dependencies]
+tempfile = "3.27.0"

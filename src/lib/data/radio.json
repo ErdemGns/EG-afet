@@ -1,0 +1,112 @@
+[
+ {
+  "group": {
+   "tr": "Lisanssız telsizler",
+   "en": "Licence-free radios"
+  },
+  "rows": [
+   {
+    "name": "PMR446 Kanal 1–8",
+    "freq": "446.00625–446.09375 MHz",
+    "tr": "Türkiye ve AB'de lisanssız el telsizi; 0,5 W. Afet sonrası komşular arası iletişim için uygundur.",
+    "en": "Licence-free handheld radios in Turkey/EU; 0.5 W. Good for neighbourhood communication."
+   },
+   {
+    "name": "PMR446 Kanal 9–16",
+    "freq": "446.10625–446.19375 MHz",
+    "tr": "Yeni nesil PMR446 cihazlarda ek kanallar.",
+    "en": "Extra channels on newer PMR446 radios."
+   },
+   {
+    "name": "CB Kanal 9",
+    "freq": "27.065 MHz (AM)",
+    "tr": "Geleneksel CB acil kanalı.",
+    "en": "Traditional CB emergency channel."
+   },
+   {
+    "name": "CB Kanal 19",
+    "freq": "27.185 MHz",
+    "tr": "Karayolu/sürücü kanalı (yaygın).",
+    "en": "Road/driver channel (common)."
+   }
+  ]
+ },
+ {
+  "group": {
+   "tr": "Amatör telsiz (lisans gerekir)",
+   "en": "Amateur radio (licence required)"
+  },
+  "rows": [
+   {
+    "name": "2 m bandı",
+    "freq": "144–146 MHz",
+    "tr": "Türkiye'de amatör telsiz (BTK amatör belgesi gerekir). Afetlerde TRAC ve amatörler acil haberleşme ağı kurar.",
+    "en": "Amateur band in Turkey (BTK licence). Hams set up emergency networks during disasters."
+   },
+   {
+    "name": "2 m çağrı frekansı",
+    "freq": "145.500 MHz FM",
+    "tr": "IARU Bölge 1 simpleks çağrı frekansı.",
+    "en": "IARU Region 1 simplex calling frequency."
+   },
+   {
+    "name": "70 cm bandı",
+    "freq": "430–440 MHz",
+    "tr": "Röle (aktarıcı) ve simpleks yerel iletişim.",
+    "en": "Repeaters and simplex local communication."
+   },
+   {
+    "name": "40 m bandı (HF)",
+    "freq": "7.000–7.200 MHz",
+    "tr": "Uzak mesafe; afet acil trafik ağlarında kullanılır.",
+    "en": "Long distance; used for emergency traffic nets."
+   }
+  ]
+ },
+ {
+  "group": {
+   "tr": "Meshtastic (LoRa mesh)",
+   "en": "Meshtastic (LoRa mesh)"
+  },
+  "rows": [
+   {
+    "name": "EU_868 bölgesi",
+    "freq": "869.525 MHz (LongFast varsayılan)",
+    "tr": "Türkiye'de EU_868 bölge ayarı kullanılır. Telefonla eşleşen LoRa cihazları internet ve baz istasyonu olmadan kısa mesaj aktarır (birkaç km, yükseklikle onlarca km).",
+    "en": "Use region EU_868 in Turkey. LoRa nodes paired with phones relay text messages without internet or cell towers."
+   },
+   {
+    "name": "Kanal",
+    "freq": "LongFast / birincil kanal",
+    "tr": "Aynı kanal adı ve anahtarı kullanan cihazlar birbirini görür. Afet öncesi mahallede ortak kanal belirleyin.",
+    "en": "Nodes with the same channel name/key see each other. Agree on a common channel beforehand."
+   }
+  ]
+ },
+ {
+  "group": {
+   "tr": "Dinleme (yalnızca dinleyin)",
+   "en": "Listen only"
+  },
+  "rows": [
+   {
+    "name": "Deniz VHF Kanal 16",
+    "freq": "156.800 MHz",
+    "tr": "Uluslararası deniz tehlike ve çağrı kanalı.",
+    "en": "International maritime distress and calling channel."
+   },
+   {
+    "name": "Havacılık acil",
+    "freq": "121.500 MHz",
+    "tr": "Uluslararası havacılık acil frekansı (yalnızca dinleme).",
+    "en": "International aviation emergency frequency (listen only)."
+   },
+   {
+    "name": "TRT radyo",
+    "freq": "FM / AM yayınları",
+    "tr": "Afetlerde resmi duyurular için pilli radyoyla TRT Radyo 1 / TRT Haber'i dinleyin; frekans bölgeye göre değişir.",
+    "en": "Listen to TRT radio for official announcements; frequency varies by region."
+   }
+  ]
+ }
+]

@@ -1,0 +1,893 @@
+{
+ "section": "turkiye",
+ "version": "2026.12",
+ "profiles": [
+  {
+   "id": "temel",
+   "title": {
+    "tr": "Temel",
+    "en": "Basic"
+   },
+   "approx": "~5 GB"
+  },
+  {
+   "id": "standart",
+   "title": {
+    "tr": "Standart",
+    "en": "Standard"
+   },
+   "approx": "~35 GB"
+  },
+  {
+   "id": "tam",
+   "title": {
+    "tr": "Tam",
+    "en": "Full"
+   },
+   "approx": "~300 GB+"
+  }
+ ],
+ "packages": [
+  {
+   "id": "tool-kiwix",
+   "kind": "tool",
+   "tool": "kiwix",
+   "title": {
+    "tr": "kiwix-serve (ZIM okuyucu)",
+    "en": "kiwix-serve (ZIM reader)"
+   },
+   "description": {
+    "tr": "ZIM içeriklerini açmak için gereken yardımcı program. GPL lisansı nedeniyle uygulamaya gömülmez; resmi sürüm sunucusundan indirilir.",
+    "en": "Helper program needed to open ZIM content. Not bundled because of its GPL licence; downloaded from the official release server."
+   },
+   "source": "download.kiwix.org",
+   "license": "GPL-3.0",
+   "version": "latest",
+   "size": 12582912,
+   "profiles": [
+    "temel",
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "tool-pmtiles",
+   "kind": "tool",
+   "tool": "pmtiles",
+   "title": {
+    "tr": "go-pmtiles (harita çıkarıcı)",
+    "en": "go-pmtiles (map extractor)"
+   },
+   "description": {
+    "tr": "Dünya haritasından ülke/il bölgesini bbox ile çıkarmak için resmi Protomaps aracı.",
+    "en": "Official Protomaps tool to extract a region from the planet map by bounding box."
+   },
+   "source": "github.com/protomaps/go-pmtiles",
+   "license": "BSD-3-Clause",
+   "version": "latest",
+   "size": 10485760,
+   "profiles": [
+    "temel",
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "map-tr-z12",
+   "kind": "map",
+   "title": {
+    "tr": "Türkiye haritası (ilçe ayrıntısı)",
+    "en": "Turkey map (district detail)"
+   },
+   "description": {
+    "tr": "Tüm Türkiye, yakınlaştırma 0–12.",
+    "en": "All of Turkey, zoom 0–12."
+   },
+   "source": "Protomaps (OpenStreetMap)",
+   "license": "ODbL (OpenStreetMap katkıcıları)",
+   "version": "latest",
+   "size": 471859200,
+   "size_estimated": true,
+   "bbox": [
+    25.5,
+    35.8,
+    44.9,
+    42.2
+   ],
+   "maxzoom": 12,
+   "profiles": [
+    "temel"
+   ]
+  },
+  {
+   "id": "map-tr-z15",
+   "kind": "map",
+   "title": {
+    "tr": "Türkiye haritası (sokak ayrıntısı)",
+    "en": "Turkey map (street detail)"
+   },
+   "description": {
+    "tr": "Tüm Türkiye, yakınlaştırma 0–15; sokak ve bina ayrıntısı.",
+    "en": "All of Turkey, zoom 0–15; streets and buildings."
+   },
+   "source": "Protomaps (OpenStreetMap)",
+   "license": "ODbL (OpenStreetMap katkıcıları)",
+   "version": "latest",
+   "size": 2621440000,
+   "size_estimated": true,
+   "bbox": [
+    25.5,
+    35.8,
+    44.9,
+    42.2
+   ],
+   "maxzoom": 15,
+   "profiles": [
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "map-tr-bolge-marmara",
+   "kind": "map",
+   "title": {
+    "tr": "Marmara Bölgesi haritası",
+    "en": "Marmara region map"
+   },
+   "description": {
+    "tr": "Marmara bölgesi illeri, sokak ayrıntısı (yakınlaştırma 0–15).",
+    "en": "Provinces of the Marmara region, street detail (zoom 0–15)."
+   },
+   "source": "Protomaps (OpenStreetMap)",
+   "license": "ODbL (OpenStreetMap katkıcıları)",
+   "version": "latest",
+   "size": 374491428,
+   "size_estimated": true,
+   "bbox": [
+    25.5,
+    38.85,
+    31.4,
+    42.2
+   ],
+   "maxzoom": 15,
+   "profiles": [],
+   "region": "marmara"
+  },
+  {
+   "id": "map-tr-bolge-ege",
+   "kind": "map",
+   "title": {
+    "tr": "Ege Bölgesi haritası",
+    "en": "Ege region map"
+   },
+   "description": {
+    "tr": "Ege bölgesi illeri, sokak ayrıntısı (yakınlaştırma 0–15).",
+    "en": "Provinces of the Ege region, street detail (zoom 0–15)."
+   },
+   "source": "Protomaps (OpenStreetMap)",
+   "license": "ODbL (OpenStreetMap katkıcıları)",
+   "version": "latest",
+   "size": 374491428,
+   "size_estimated": true,
+   "bbox": [
+    26.14,
+    36.42,
+    31.54,
+    40.22
+   ],
+   "maxzoom": 15,
+   "profiles": [],
+   "region": "ege"
+  },
+  {
+   "id": "map-tr-bolge-akdeniz",
+   "kind": "map",
+   "title": {
+    "tr": "Akdeniz Bölgesi haritası",
+    "en": "Akdeniz region map"
+   },
+   "description": {
+    "tr": "Akdeniz bölgesi illeri, sokak ayrıntısı (yakınlaştırma 0–15).",
+    "en": "Provinces of the Akdeniz region, street detail (zoom 0–15)."
+   },
+   "source": "Protomaps (OpenStreetMap)",
+   "license": "ODbL (OpenStreetMap katkıcıları)",
+   "version": "latest",
+   "size": 374491428,
+   "size_estimated": true,
+   "bbox": [
+    29.29,
+    35.8,
+    37.94,
+    38.56
+   ],
+   "maxzoom": 15,
+   "profiles": [],
+   "region": "akdeniz"
+  },
+  {
+   "id": "map-tr-bolge-icanadolu",
+   "kind": "map",
+   "title": {
+    "tr": "İç Anadolu Bölgesi haritası",
+    "en": "İç Anadolu region map"
+   },
+   "description": {
+    "tr": "İç Anadolu bölgesi illeri, sokak ayrıntısı (yakınlaştırma 0–15).",
+    "en": "Provinces of the İç Anadolu region, street detail (zoom 0–15)."
+   },
+   "source": "Protomaps (OpenStreetMap)",
+   "license": "ODbL (OpenStreetMap katkıcıları)",
+   "version": "latest",
+   "size": 374491428,
+   "size_estimated": true,
+   "bbox": [
+    29.52,
+    36.38,
+    38.02,
+    41.4
+   ],
+   "maxzoom": 15,
+   "profiles": [],
+   "region": "icanadolu"
+  },
+  {
+   "id": "map-tr-bolge-karadeniz",
+   "kind": "map",
+   "title": {
+    "tr": "Karadeniz Bölgesi haritası",
+    "en": "Karadeniz region map"
+   },
+   "description": {
+    "tr": "Karadeniz bölgesi illeri, sokak ayrıntısı (yakınlaştırma 0–15).",
+    "en": "Provinces of the Karadeniz region, street detail (zoom 0–15)."
+   },
+   "source": "Protomaps (OpenStreetMap)",
+   "license": "ODbL (OpenStreetMap katkıcıları)",
+   "version": "latest",
+   "size": 374491428,
+   "size_estimated": true,
+   "bbox": [
+    30.16,
+    39.46,
+    42.82,
+    42.2
+   ],
+   "maxzoom": 15,
+   "profiles": [],
+   "region": "karadeniz"
+  },
+  {
+   "id": "map-tr-bolge-dogu",
+   "kind": "map",
+   "title": {
+    "tr": "Doğu Anadolu Bölgesi haritası",
+    "en": "Doğu Anadolu region map"
+   },
+   "description": {
+    "tr": "Doğu Anadolu bölgesi illeri, sokak ayrıntısı (yakınlaştırma 0–15).",
+    "en": "Provinces of the Doğu Anadolu region, street detail (zoom 0–15)."
+   },
+   "source": "Protomaps (OpenStreetMap)",
+   "license": "ODbL (OpenStreetMap katkıcıları)",
+   "version": "latest",
+   "size": 374491428,
+   "size_estimated": true,
+   "bbox": [
+    37.31,
+    36.78,
+    44.9,
+    41.91
+   ],
+   "maxzoom": 15,
+   "profiles": [],
+   "region": "dogu"
+  },
+  {
+   "id": "map-tr-bolge-guneydogu",
+   "kind": "map",
+   "title": {
+    "tr": "Güneydoğu Anadolu Bölgesi haritası",
+    "en": "Güneydoğu Anadolu region map"
+   },
+   "description": {
+    "tr": "Güneydoğu Anadolu bölgesi illeri, sokak ayrıntısı (yakınlaştırma 0–15).",
+    "en": "Provinces of the Güneydoğu Anadolu region, street detail (zoom 0–15)."
+   },
+   "source": "Protomaps (OpenStreetMap)",
+   "license": "ODbL (OpenStreetMap katkıcıları)",
+   "version": "latest",
+   "size": 374491428,
+   "size_estimated": true,
+   "bbox": [
+    36.12,
+    35.92,
+    43.46,
+    38.73
+   ],
+   "maxzoom": 15,
+   "profiles": [],
+   "region": "guneydogu"
+  },
+  {
+   "id": "data-assembly-afad",
+   "kind": "dataset",
+   "title": {
+    "tr": "AFAD toplanma alanları (deprem bölgesi 10 il)",
+    "en": "AFAD assembly areas (10 earthquake-zone provinces)"
+   },
+   "description": {
+    "tr": "e-Devlet Acil Toplanma Alanı Sorgulama verisinin açık veri aynası: Adana, Adıyaman, Diyarbakır, Gaziantep, Hatay, Kahramanmaraş, Kilis, Malatya, Osmaniye, Şanlıurfa.",
+    "en": "Open mirror of the e-Devlet assembly area data for the 2023 earthquake region."
+   },
+   "source": "AFAD / e-Devlet — github.com/RKursatV/afad-toplanma-alani-acik-veri",
+   "license": "Açık veri (kaynak gösterilerek)",
+   "version": "latest",
+   "size": 62914560,
+   "size_estimated": true,
+   "import": {
+    "what": "assembly_afad",
+    "arg": null
+   },
+   "profiles": [
+    "temel",
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "data-assembly-osm",
+   "kind": "dataset",
+   "title": {
+    "tr": "Toplanma alanları – OpenStreetMap (81 il)",
+    "en": "Assembly points – OpenStreetMap (81 provinces)"
+   },
+   "description": {
+    "tr": "Diğer iller için OSM'de işaretli acil toplanma noktaları (emergency=assembly_point).",
+    "en": "Emergency assembly points mapped in OSM for all provinces."
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "license": "ODbL",
+   "version": "latest",
+   "size": 3145728,
+   "size_estimated": true,
+   "import": {
+    "what": "assembly_osm",
+    "arg": "all"
+   },
+   "profiles": [
+    "temel",
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "data-health",
+   "kind": "dataset",
+   "title": {
+    "tr": "Hastane, eczane, kan merkezi (81 il)",
+    "en": "Hospitals, pharmacies, blood centres (81 provinces)"
+   },
+   "description": {
+    "tr": "OpenStreetMap Türkiye verisinden sağlık noktaları. Nöbetçi eczane bilgisi çevrimdışı garanti edilemez.",
+    "en": "Health facilities from OpenStreetMap Turkey. On-duty pharmacy info cannot be guaranteed offline."
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "license": "ODbL",
+   "version": "latest",
+   "size": 26214400,
+   "size_estimated": true,
+   "import": {
+    "what": "health",
+    "arg": "all"
+   },
+   "profiles": [
+    "temel",
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "data-shelters",
+   "kind": "dataset",
+   "title": {
+    "tr": "Olası geçici barınma noktaları",
+    "en": "Possible temporary shelter points"
+   },
+   "description": {
+    "tr": "Okul, cami ve spor salonları (OSM). Resmi barınma alanı değildir; yetkililerin yönlendirmesine uyun.",
+    "en": "Schools, mosques and sports halls (OSM). Not official shelters; follow authorities' instructions."
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "license": "ODbL",
+   "version": "latest",
+   "size": 41943040,
+   "size_estimated": true,
+   "import": {
+    "what": "shelters",
+    "arg": "all"
+   },
+   "profiles": [
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "data-faults",
+   "kind": "dataset",
+   "title": {
+    "tr": "Aktif fay hatları",
+    "en": "Active fault lines"
+   },
+   "description": {
+    "tr": "GEM Küresel Aktif Faylar Veritabanı'nın Türkiye ve çevresi. MTA Diri Fay Haritası lisansı yeniden dağıtıma izin vermediği için kullanılmamıştır.",
+    "en": "GEM Global Active Faults for Turkey and surroundings."
+   },
+   "source": "GEM Global Active Faults Database",
+   "license": "CC BY-SA 4.0",
+   "version": "latest",
+   "size": 2097152,
+   "size_estimated": true,
+   "import": {
+    "what": "faults",
+    "arg": null
+   },
+   "profiles": [
+    "temel",
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "data-places",
+   "kind": "dataset",
+   "title": {
+    "tr": "Yer adları (mahalle/köy araması)",
+    "en": "Place names (neighbourhood/village search)"
+   },
+   "description": {
+    "tr": "OSM'den il, ilçe, mahalle ve köy adları; çevrimdışı adres arama için hafif SQLite indeksi.",
+    "en": "Place names from OSM for offline geocoding."
+   },
+   "source": "OpenStreetMap (Overpass API)",
+   "license": "ODbL",
+   "version": "latest",
+   "size": 15728640,
+   "size_estimated": true,
+   "import": {
+    "what": "places",
+    "arg": "all"
+   },
+   "profiles": [
+    "temel",
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "data-quakes",
+   "kind": "dataset",
+   "title": {
+    "tr": "Son depremler (önbellek)",
+    "en": "Recent earthquakes (cache)"
+   },
+   "description": {
+    "tr": "Kandilli, AFAD, EMSC ve USGS'ten son 7 günün depremleri.",
+    "en": "Last 7 days of earthquakes from Kandilli, AFAD, EMSC and USGS."
+   },
+   "source": "KOERI, AFAD, EMSC, USGS",
+   "license": "Kaynak koşullarına tabi / subject to source terms",
+   "version": "latest",
+   "size": 1048576,
+   "size_estimated": true,
+   "import": {
+    "what": "quakes",
+    "arg": null
+   },
+   "profiles": [
+    "temel",
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "zim-wikipedia-tr-mini",
+   "kind": "zim",
+   "title": {
+    "tr": "Türkçe Vikipedi (mini)",
+    "en": "Turkish Wikipedia (mini)"
+   },
+   "description": {
+    "tr": "Tüm makalelerin giriş bölümleri.",
+    "en": "Introductions of all Turkish articles."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "CC BY-SA 4.0",
+   "version": "latest",
+   "size": 1220962304,
+   "lang": "tr",
+   "kiwix": {
+    "name": "wikipedia_tr_all",
+    "flavour": "mini"
+   },
+   "profiles": []
+  },
+  {
+   "id": "zim-wikipedia-tr-nopic",
+   "kind": "zim",
+   "title": {
+    "tr": "Türkçe Vikipedi (resimsiz)",
+    "en": "Turkish Wikipedia (no pictures)"
+   },
+   "description": {
+    "tr": "Tüm makaleler, resimsiz.",
+    "en": "All articles, no pictures."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "CC BY-SA 4.0",
+   "version": "latest",
+   "size": 3746435072,
+   "lang": "tr",
+   "kiwix": {
+    "name": "wikipedia_tr_all",
+    "flavour": "nopic"
+   },
+   "profiles": [
+    "temel"
+   ]
+  },
+  {
+   "id": "zim-wikipedia-tr-maxi",
+   "kind": "zim",
+   "title": {
+    "tr": "Türkçe Vikipedi (tam, resimli)",
+    "en": "Turkish Wikipedia (full)"
+   },
+   "description": {
+    "tr": "Tüm makaleler ve resimler.",
+    "en": "All articles with pictures."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "CC BY-SA 4.0",
+   "version": "latest",
+   "size": 8907256832,
+   "lang": "tr",
+   "kiwix": {
+    "name": "wikipedia_tr_all",
+    "flavour": "maxi"
+   },
+   "profiles": [
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "zim-wikibooks-tr",
+   "kind": "zim",
+   "title": {
+    "tr": "Vikikitap",
+    "en": "Turkish Wikibooks"
+   },
+   "description": {
+    "tr": "Türkçe açık kitaplar ve kılavuzlar.",
+    "en": "Turkish open books and manuals."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "CC BY-SA 4.0",
+   "version": "latest",
+   "size": 26889216,
+   "lang": "tr",
+   "kiwix": {
+    "name": "wikibooks_tr_all",
+    "flavour": "maxi"
+   },
+   "profiles": [
+    "temel",
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "zim-wiktionary-tr",
+   "kind": "zim",
+   "title": {
+    "tr": "Vikisözlük",
+    "en": "Turkish Wiktionary"
+   },
+   "description": {
+    "tr": "Türkçe sözlük.",
+    "en": "Turkish dictionary."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "CC BY-SA 4.0",
+   "version": "latest",
+   "size": 812545024,
+   "lang": "tr",
+   "kiwix": {
+    "name": "wiktionary_tr_all",
+    "flavour": "nopic"
+   },
+   "profiles": [
+    "temel",
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "zim-wikisource-tr",
+   "kind": "zim",
+   "title": {
+    "tr": "Vikikaynak",
+    "en": "Turkish Wikisource"
+   },
+   "description": {
+    "tr": "Türkçe özgün metinler.",
+    "en": "Turkish source texts."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "CC BY-SA 4.0",
+   "version": "latest",
+   "size": 46015488,
+   "lang": "tr",
+   "kiwix": {
+    "name": "wikisource_tr_all",
+    "flavour": "nopic"
+   },
+   "profiles": [
+    "temel",
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "zim-wikiquote-tr",
+   "kind": "zim",
+   "title": {
+    "tr": "Vikisöz",
+    "en": "Turkish Wikiquote"
+   },
+   "description": {
+    "tr": "Türkçe alıntılar.",
+    "en": "Turkish quotations."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "CC BY-SA 4.0",
+   "version": "latest",
+   "size": 14417834,
+   "lang": "tr",
+   "kiwix": {
+    "name": "wikiquote_tr_all",
+    "flavour": "nopic"
+   },
+   "profiles": [
+    "temel",
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "zim-phet-tr",
+   "kind": "zim",
+   "title": {
+    "tr": "PhET (Türkçe)",
+    "en": "PhET (Turkish)"
+   },
+   "description": {
+    "tr": "Türkçe bilim simülasyonları.",
+    "en": "Science simulations in Turkish."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "CC BY 4.0",
+   "version": "latest",
+   "size": 106995712,
+   "lang": "tr",
+   "kiwix": {
+    "name": "phet_tr_all",
+    "flavour": ""
+   },
+   "profiles": [
+    "temel",
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "zim-wikimed-en-nopic",
+   "kind": "zim",
+   "title": {
+    "tr": "WikiMed (İngilizce tıp, resimsiz)",
+    "en": "WikiMed medical encyclopedia (no pictures)"
+   },
+   "description": {
+    "tr": "Türkçe tıp ansiklopedisi Kiwix'te bulunmadığından İngilizce WikiMed önerilir.",
+    "en": "English WikiMed (no Turkish medical ZIM exists)."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "CC BY-SA 4.0",
+   "version": "latest",
+   "size": 1047708672,
+   "lang": "en",
+   "kiwix": {
+    "name": "wikipedia_en_medicine",
+    "flavour": "nopic"
+   },
+   "profiles": [
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "zim-postdisaster-en",
+   "kind": "zim",
+   "title": {
+    "tr": "Afet Sonrası Kaynak Kütüphanesi (İng.)",
+    "en": "Post-Disaster Resource Library"
+   },
+   "description": {
+    "tr": "Afet sonrası barınma, su, sağlık belgeleri.",
+    "en": "Post-disaster documents."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "Çeşitli açık lisanslar / various open licences",
+   "version": "latest",
+   "size": 644666368,
+   "lang": "en",
+   "kiwix": {
+    "name": "zimgit-post-disaster_en",
+    "flavour": ""
+   },
+   "profiles": [
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "zim-wikipedia-en-maxi",
+   "kind": "zim",
+   "title": {
+    "tr": "Wikipedia İngilizce (tam)",
+    "en": "English Wikipedia (full)"
+   },
+   "description": {
+    "tr": "Tüm makaleler ve resimler.",
+    "en": "All articles with pictures."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "CC BY-SA 4.0",
+   "version": "latest",
+   "size": 127418088448,
+   "lang": "en",
+   "kiwix": {
+    "name": "wikipedia_en_all",
+    "flavour": "maxi"
+   },
+   "profiles": [
+    "tam"
+   ]
+  },
+  {
+   "id": "map-world-z6",
+   "kind": "map",
+   "title": {
+    "tr": "Dünya haritası (düşük ayrıntı)",
+    "en": "World map (low detail)"
+   },
+   "description": {
+    "tr": "Tüm dünya, yakınlaştırma 0–6. Ülkeler, büyük şehirler ve ana yollar.",
+    "en": "Whole world, zoom 0–6. Countries, major cities and main roads."
+   },
+   "source": "Protomaps (OpenStreetMap)",
+   "license": "ODbL (OpenStreetMap katkıcıları)",
+   "version": "latest",
+   "size": 83886080,
+   "size_estimated": true,
+   "bbox": [
+    -180,
+    -85,
+    180,
+    85
+   ],
+   "maxzoom": 6,
+   "profiles": [
+    "standart",
+    "tam"
+   ]
+  },
+  {
+   "id": "zim-ifixit-en",
+   "kind": "zim",
+   "title": {
+    "tr": "iFixit onarım kılavuzları",
+    "en": "iFixit repair guides"
+   },
+   "description": {
+    "tr": "Elektronik ve ev eşyası onarım kılavuzları.",
+    "en": "Repair guides for electronics and household items."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "CC BY-NC-SA 3.0",
+   "version": "latest",
+   "size": 4261438116,
+   "lang": "en",
+   "kiwix": {
+    "name": "ifixit_en_all",
+    "flavour": ""
+   },
+   "profiles": [
+    "standart"
+   ]
+  },
+  {
+   "id": "zim-wikibooks-en",
+   "kind": "zim",
+   "title": {
+    "tr": "Wikibooks (İngilizce)",
+    "en": "Wikibooks (English)"
+   },
+   "description": {
+    "tr": "Açık ders kitapları ve kılavuzlar.",
+    "en": "Open textbooks and manuals."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "CC BY-SA 4.0",
+   "version": "latest",
+   "size": 4739740672,
+   "lang": "en",
+   "kiwix": {
+    "name": "wikibooks_en_all",
+    "flavour": "maxi"
+   },
+   "profiles": [
+    "standart"
+   ]
+  },
+  {
+   "id": "zim-wikipedia-en-mini",
+   "kind": "zim",
+   "title": {
+    "tr": "Wikipedia İngilizce (mini)",
+    "en": "English Wikipedia (mini)"
+   },
+   "description": {
+    "tr": "Tüm makalelerin giriş bölümleri.",
+    "en": "Introductions of all articles."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "CC BY-SA 4.0",
+   "version": "latest",
+   "size": 14386799616,
+   "lang": "en",
+   "kiwix": {
+    "name": "wikipedia_en_all",
+    "flavour": "mini"
+   },
+   "profiles": [
+    "standart"
+   ]
+  },
+  {
+   "id": "zim-gutenberg-en",
+   "kind": "zim",
+   "title": {
+    "tr": "Project Gutenberg",
+    "en": "Project Gutenberg"
+   },
+   "description": {
+    "tr": "70.000'den fazla telifsiz kitap.",
+    "en": "70,000+ public domain books."
+   },
+   "source": "Kiwix / openZIM",
+   "license": "Kamu malı / public domain",
+   "version": "latest",
+   "size": 221251591168,
+   "lang": "en",
+   "kiwix": {
+    "name": "gutenberg_en_all",
+    "flavour": ""
+   },
+   "profiles": [
+    "tam"
+   ]
+  }
+ ]
+}
