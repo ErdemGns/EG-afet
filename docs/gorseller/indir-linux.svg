@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="72" viewBox="0 0 264 72" role="img" aria-label="Linux – 64 bit · .AppImage">
+  <rect x="1" y="1" width="262" height="70" rx="14" fill="#15233A" stroke="#E8901C" stroke-width="2"/>
+  <g transform="translate(24,22)"><g fill="none" stroke="#F5F7FA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="2" width="28" height="24" rx="4"/><path d="M6 10l5 4-5 4M14 19h8"/></g></g>
+  <text x="70" y="33" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#F5F7FA">Linux</text>
+  <text x="70" y="53" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#A9B6CB">64 bit · .AppImage</text>
+</svg>

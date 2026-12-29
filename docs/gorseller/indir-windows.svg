@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="72" viewBox="0 0 264 72" role="img" aria-label="Windows – Windows 10 / 11 · .exe">
+  <rect x="1" y="1" width="262" height="70" rx="14" fill="#E8901C" stroke="#E8901C" stroke-width="2"/>
+  <g transform="translate(24,22)"><g fill="#0F1A2E"><rect x="0" y="0" width="13" height="13"/><rect x="15" y="0" width="13" height="13"/><rect x="0" y="15" width="13" height="13"/><rect x="15" y="15" width="13" height="13"/></g></g>
+  <text x="70" y="33" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="700" fill="#0F1A2E">Windows</text>
+  <text x="70" y="53" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#3A2607">Windows 10 / 11 · .exe</text>
+</svg>

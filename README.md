@@ -1,82 +1,189 @@
-# EG AFET
+<div align="center">
 
-**Acil durumlar için bilgiyi önceden indirin; internet ve elektrik kesildiğinde bile erişin.**
+<img src="docs/gorseller/afis.png" alt="EG AFET – internet ve elektrik kesildiğinde bile yanınızda" width="100%">
 
-EG AFET; çevrimdışı kütüphane (Wikipedia ve diğer ZIM içerikleri), çevrimdışı harita, Türkiye'ye özel afet verileri (toplanma alanları, sağlık noktaları, depremler, aktif faylar), yerel yapay zekâ asistanı, şifreli belge kasası ve acil durum araçlarını tek bir masaüstü uygulamasında toplar. Windows, Linux ve macOS'ta çalışır.
+<br><br>
 
+**Türkçe** · [English](README.en.md)
+
+[![Son sürüm](https://img.shields.io/github/v/release/ErdemGns/EG-afet?label=s%C3%BCr%C3%BCm&color=E8901C)](https://github.com/ErdemGns/EG-afet/releases/latest)
+[![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-15233A)](LICENSE)
+![Ücretsiz](https://img.shields.io/badge/%C3%BCcretsiz-hesap%20gerekmez-2E9E5B)
+
+[**İndir**](#indir) · [**Neler yapar?**](#neler-yapar) · [**Nasıl kullanılır?**](#nasil-kullanilir) · [**Sık sorulanlar**](#sss) · [**Geliştiriciler**](#gelistirici)
+
+</div>
+
+## EG AFET nedir?
+
+Büyük bir depremde ilk kesilen şeyler çoğu zaman **internet, telefon ve elektriktir**. Oysa en çok bilgiye o anda ihtiyaç duyarsınız:
+*Toplanma alanı nerede? En yakın hastane hangisi? Kanamayı nasıl durdururum? Suyu nasıl temizlerim?*
+
+**EG AFET, bu bilgileri önceden bilgisayarınıza indirir.** Bağlantı kesildiğinde harita, rehber, kütüphane ve araçlar çalışmaya devam eder.
+
+> [!IMPORTANT]
 > EG AFET resmi uyarı ve kurtarma hizmetlerinin yerine geçmez. Acil durumda önce **112**'yi arayın.
 
-English: [README.en.md](README.en.md)
+<a id="indir"></a>
 
-## İndir ve kur (Windows)
+## ⬇️ İndir
 
-### [⬇ EG AFET 1.4.1 kurulum dosyasını indir (.exe)](https://github.com/ErdemGns/EG-afet/releases/download/v1.4.1/EG.AFET_1.4.1_x64-setup.exe)
+Bilgisayarınıza uygun düğmeye tıklayın; indirme hemen başlar.
 
-Windows 10/11 (64 bit) · yaklaşık 6 MB · ücretsiz · yönetici izni gerekmez · [tüm sürümler](https://github.com/ErdemGns/EG-afet/releases)
+<div align="center">
 
-1. Yukarıdaki bağlantıdan **`EG.AFET_1.4.1_x64-setup.exe`** dosyasını indirin.
-2. İndirilen dosyaya çift tıklayın.
-3. Windows "Kişisel bilgisayarınızı korudu" uyarısını gösterirse **Ek bilgi → Yine de çalıştır** seçin.
-   Yükleyici dijital olarak imzalanmadığı için bu uyarı çıkabilir; dosyayı yalnızca bu sayfadan indirin.
-4. Dili (Türkçe/İngilizce) seçip kurulum adımlarını tamamlayın ve **EG AFET**'i Başlat menüsünden açın.
-5. İlk açılışta veri klasörünü seçin (USB bellek veya harici disk olabilir).
-6. İnternet varken **İndirme ve Paket Yöneticisi → Temel** profilini indirin. İndirilen içerik bundan sonra çevrimdışı çalışır.
+<a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Windows-x64-Setup.exe"><img src="docs/gorseller/indir-windows.svg" alt="Windows için indir (.exe)" width="264"></a>
 
-<details>
-<summary>İndirilen dosyayı doğrulama (isteğe bağlı)</summary>
+**Linux ve macOS** paketleri hazırlanıyor; yakında burada olacak.
 
-PowerShell'de aşağıdaki komutu çalıştırın; çıkan değer [sürüm sayfasındaki](https://github.com/ErdemGns/EG-afet/releases/tag/v1.4.1) SHA-256 değeriyle aynı olmalıdır:
+Ücretsiz · Hesap gerekmez · [Tüm sürümler](https://github.com/ErdemGns/EG-afet/releases)
 
-```powershell
-Get-FileHash "$env:USERPROFILE\Downloads\EG.AFET_1.4.1_x64-setup.exe" -Algorithm SHA256
-```
+</div>
+
+### Kurulum
+
+İşletim sisteminize tıklayıp adımları izleyin.
+
+<details open>
+<summary><b>🪟 Windows</b> (10 / 11, 64 bit)</summary>
+
+1. İndirdiğiniz **`EG-AFET-Windows-x64-Setup.exe`** dosyasına çift tıklayın.
+2. "Windows kişisel bilgisayarınızı korudu" penceresi çıkarsa **Ek bilgi → Yine de çalıştır** seçin.
+3. Dili seçip kurulumu tamamlayın. Yönetici şifresi gerekmez.
+4. **EG AFET**'i Başlat menüsünden açın.
 
 </details>
 
-## Özellikler
+> [!NOTE]
+> **Güvenlik uyarısı neden çıkıyor?** Yükleyicilerde ücretli bir geliştirici sertifikası yok; Windows ve macOS bu yüzden uyarabilir.
+> Dosyaları yalnızca bu sayfadan indirin. Doğrulamak isterseniz SHA-256 değerleri [sürüm sayfasındadır](https://github.com/ErdemGns/EG-afet/releases/latest).
 
-| Bölüm | Ne yapar |
-|---|---|
-| **Pano** | Kurulu paketler, disk, son güncelleme, bağlantı durumu, hazırlık skoru, hızlı kartlar (en yakın toplanma alanı, 112, rehber, depremler, fener) |
-| **Kütüphane** | Kiwix OPDS kataloğundan ZIM indirme, çoklu sekmeli okuyucu, yer imleri, PDF'e yazdırma; Türkçe karakter duyarlı (ı/i, ş/s…) tam metin aramalı afet kütüphanesi (PDF/TXT/MD içe aktarma) |
-| **Harita** | MapLibre + PMTiles, yerel `egmap://` protokolüyle çevrimdışı; dünya/Türkiye/il haritaları, katmanlar (toplanma, hastane, eczane, kan merkezi, barınma, fay, deprem, kayıtlı yerler), elle konum, ev/iş/okul, yer arama (FTS), haversine mesafe ve yön |
-| **Yapay Zekâ** | Donanım tarama, gerekçeli model önerisi, uygulamanın içinde çalışan llama.cpp motoru (ayrı program yok), Hugging Face'ten GGUF model indirme ve arama, genel sohbet + kaynak gösteren "verilerimle" kipi (rehber, kütüphane, ZIM, isteğe bağlı kasa), kayıtlı sohbetler |
-| **Acil Durum Araçları** | Çanta listesi (AFAD), aile planı kartı (yazdırılabilir), su/gıda hesabı, ilk yardım hızlı rehberi, acil numaralar, fener/SOS/Mors ışığı, Mors çevirici, “Güvendeyim” mesajı, telsiz/Meshtastic rehberi, birim dönüştürücü, gün doğumu/batımı, güç bütçesi, zamanlayıcı + notlar |
-| **Türkiye** | Toplanma alanları (il → ilçe → mahalle, elle ekleme), sağlık noktaları ve geçici barınma, il acil iletişim, depremler (Kandilli/AFAD/EMSC/USGS, önbellekli), aktif faylar (GEM), mahalle risk verisi içe aktarma, hayatta kalma rehberi |
-| **Belge Kasası** | AES-256-GCM + Argon2id, otomatik kilit, isteğe bağlı yapay zekâ erişimi |
-| **Paket Yöneticisi** | Dünya/Türkiye katalogları, Temel/Standart/Tam profiller, disk hesabı, duraklat/sürdür, HTTP Range ile kaldığı yerden devam, SHA-256 doğrulama, eşzamanlılık sınırı, güncelleme denetimi |
+<a id="neler-yapar"></a>
 
-## Gizlilik ve güvenlik
+## ✨ Neler yapar?
 
-- Hesap, telemetri, reklam yok. Uygulama kendiliğinden internete bağlanmaz.
-- İnternet yalnızca kullanıcının başlattığı indirme/güncelleme işlemlerinde, **izin listesindeki** resmi alan adlarına (Kiwix, Protomaps, GitHub sürümleri, AFAD, Kandilli, EMSC, USGS, Overpass…) kullanılır. Yönlendirmeler yalnızca HTTPS ve izin listesi içinde takip edilir.
-- Her indirilen dosya SHA-256 (veya kaynağın sunduğu MD5) ile doğrulanır; doğrulanmayan dosya kurulmaz.
-- Yapay zekâ motoru (llama.cpp) resmi GitHub sürümünden indirilir, GitHub dosya özetiyle (SHA-256) doğrulanır ve yalnızca 127.0.0.1 üzerinde çalışır. Modeller Hugging Face'ten indirilir ve her dosya Hugging Face'in bildirdiği SHA-256 ile doğrulanır.
-- Tauri yetenekleri (capabilities) en az yetki ilkesiyle tanımlıdır; CSP yalnızca yerel kaynaklara izin verir.
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/gorseller/harita.png" alt="Çevrimdışı harita ekranı">
+<h3>🗺️ Çevrimdışı harita</h3>
+Toplanma alanları, hastaneler, eczaneler ve fay hatları tek haritada. Evinizi kaydedin; en yakın noktanın <b>uzaklığını ve yönünü</b> görün.
+</td>
+<td width="50%" valign="top">
+<img src="docs/gorseller/saglik.png" alt="Sağlık noktaları ekranı">
+<h3>🏥 Yakınınızdaki yerler</h3>
+Size en yakın hastane, eczane, kan merkezi ve toplanma alanlarını sıralar. Listede olmayan toplanma alanını kendiniz ekleyin.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<img src="docs/gorseller/rehber.png" alt="Hayatta kalma rehberi ekranı">
+<h3>📖 Hayatta kalma rehberi</h3>
+Deprem anı, ilk yardım, su, ateş, barınak, enkaz altında… <b>Hiçbir şey indirmeden</b>, kurulumdan hemen sonra hazır.
+</td>
+<td valign="top">
+<img src="docs/gorseller/araclar.png" alt="Acil durum araçları ekranı">
+<h3>🎒 Acil durum araçları</h3>
+Çanta listesi, aile planı, su ve gıda hesabı, SOS ışığı, Mors çevirici, “Güvendeyim” mesajı ve daha fazlası: <b>13 araç</b>.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<img src="docs/gorseller/depremler.png" alt="Depremler ekranı">
+<h3>📈 Son depremler</h3>
+Kandilli, AFAD, EMSC ve USGS verileri bir arada. Son liste internetsizken de görünür.
+</td>
+<td valign="top">
+<img src="docs/gorseller/paketler.png" alt="Paket yöneticisi ekranı">
+<h3>📦 Kolay indirme</h3>
+Hazır profillerden birini seçin, gerisini uygulama yapsın. İndirme yarıda kalırsa <b>kaldığı yerden</b> sürer.
+</td>
+</tr>
+</table>
 
-## Kurulum ayrıntıları
+**Ayrıca:**
 
-- **Windows:** hazır yükleyici yayımlanır; adımlar için [İndir ve kur](#indir-ve-kur-windows) bölümüne bakın.
-  Kurulum yalnızca geçerli kullanıcı içindir. Bilgisayarda Microsoft Edge WebView2 yoksa (Windows 11'de hazır gelir) yükleyici onu internetten indirir.
-- **Linux ve macOS:** hazır paket henüz yayımlanmadı; [kaynaktan derleyebilirsiniz](#üç-platform-için-derleme).
+- 📚 **Kütüphane:** Vikipedi ve benzeri kaynakları indirip internetsiz okuyun; kendi PDF'lerinizi ekleyip içinde arayın.
+- 🤖 **Yapay zekâ:** Kendi bilgisayarınızda çalışır. Model bir kez indirildikten sonra internet istemez; isterseniz indirdiğiniz verilerden kaynak göstererek yanıt verir.
+- 🔒 **Belge kasası:** Kimlik, tapu ve sigorta gibi belgelerin kopyalarını şifreli saklayın.
 
-İlk açılışta veri klasörünü seçin (USB bellek/harici disk olabilir). Uygulama şu yapıyı oluşturur:
+<a id="nasil-kullanilir"></a>
 
-```
-EG_AFET_Veri/
-├── zim/          ZIM içerikleri
-├── maps/         .pmtiles haritalar
-├── ai_models/gguf/  Yapay zekâ modelleri (GGUF)
-├── turkiye/      Türkiye ham veri dosyaları
-├── library_tr/   Türkçe afet kütüphanesi belgeleri
-├── documents/    Belge Kasası (şifreli)
-├── cache/        geçici indirmeler, araçlar (kiwix-serve, go-pmtiles)
-└── db/           SQLite veritabanı (FTS5)
-```
+## 🚀 Nasıl kullanılır?
 
-Ardından **İndirme ve Paket Yöneticisi → Temel** profilini seçmeniz yeterlidir.
+| | Adım | Ne yapacaksınız? |
+|:-:|---|---|
+| **1** | **Klasör seçin** | İlk açılışta verilerin nereye kaydedileceğini seçin. USB bellek veya harici disk de olur. |
+| **2** | **İnternet varken indirin** | **İndirme ve Paket Yöneticisi**'nde **Temel** profilini seçin (yaklaşık 5 GB). Yeriniz azsa yalnızca kendi ilinizin haritasını ve toplanma alanlarını indirin. |
+| **3** | **Evinizi kaydedin** | **Harita**'da evinizi, işinizi ve okulu işaretleyin. Kendi toplanma alanınızı e-Devlet'ten öğrenip ekleyin. |
+| **4** | **Hazırlığınızı tamamlayın** | **Acil Durum Araçları**'nda çanta listesini işaretleyin, aile planını doldurup yazdırın. |
 
-## Geliştirme
+**Hepsi bu.** Artık internet kesilse de indirdikleriniz elinizin altında. Bilgisayarınızı şarjlı tutmayı ve ayda bir güncelleme denetimi yapmayı unutmayın.
+
+<a id="sss"></a>
+
+## ❓ Sık sorulanlar
+
+<details>
+<summary><b>Gerçekten internetsiz çalışıyor mu?</b></summary>
+
+Evet. Rehber ve araçlar kurulumdan hemen sonra; harita, kütüphane ve yapay zekâ ise bir kez indirildikten sonra internetsiz çalışır. Yeni indirme ve deprem listesini yenileme internet ister.
+
+</details>
+
+<details>
+<summary><b>Ücretli mi? Üyelik gerekiyor mu?</b></summary>
+
+Hayır. Ücretsiz ve açık kaynaklıdır; hesap, reklam ve abonelik yoktur.
+
+</details>
+
+<details>
+<summary><b>Kişisel bilgilerim bir yere gönderiliyor mu?</b></summary>
+
+Hayır. Kaydettiğiniz yerler, belgeler ve sohbetler bilgisayarınızda kalır; kullanım verisi toplanmaz.
+İnternet varken uygulama deprem listesini ve küçük veri paketlerini kendiliğinden günceller. Bunu **Ayarlar → Veri ve Depolama** bölümünden kapatabilirsiniz.
+
+</details>
+
+<details>
+<summary><b>Ne kadar yer kaplar?</b></summary>
+
+Türkiye için yaklaşık: **Temel 5 GB**, **Standart 35 GB**, **Tam 300 GB'tan fazla**. Paketleri tek tek de seçebilirsiniz.
+
+</details>
+
+<details>
+<summary><b>Telefonda çalışır mı?</b></summary>
+
+Hayır; Windows, Linux ve macOS bilgisayarlar içindir.
+
+</details>
+
+<details>
+<summary><b>Yeni sürüme nasıl geçerim?</b></summary>
+
+Yeni yükleyiciyi bu sayfadan indirip kurun. Verileriniz ayrı klasörde olduğu için silinmez.
+
+</details>
+
+<details>
+<summary><b>Bilgiler ne kadar güncel?</b></summary>
+
+Son indirdiğiniz tarih kadar.
+
+**Toplanma alanı kayıtları eksiktir.** Deprem bölgesindeki 10 il için AFAD kaynaklı Şubat 2023 verisi kullanılır. Diğer illerin kayıtları OpenStreetMap'ten gelir; sayıları azdır ve birçok ilde hiç yoktur. Şimdiden kendi mahallenizin toplanma alanını [e-Devlet](https://www.turkiye.gov.tr)'ten öğrenip uygulamaya elle ekleyin.
+
+</details>
+
+<a id="gelistirici"></a>
+
+## 🛠️ Geliştiriciler ve teknik ayrıntılar
+
+Tauri 2 (Rust) · Svelte 5 + TypeScript · MapLibre + PMTiles · SQLite FTS5 · llama.cpp — katkı rehberi: [AGENTS.md](AGENTS.md) · [mimari](docs/ARCHITECTURE.md) · [sürüm notları](CHANGELOG.md)
+
+<details>
+<summary><b>Kaynaktan derleme ve proje yapısı</b></summary>
 
 Gereksinimler: Node.js 20+, Rust (stable), platform bağımlılıkları ([Tauri önkoşulları](https://tauri.app/start/prerequisites/)).
 
@@ -103,7 +210,7 @@ rustup target add aarch64-apple-darwin x86_64-apple-darwin
 npm run tauri build -- --target universal-apple-darwin
 ```
 
-Çıktılar `src-tauri/target/release/bundle/` (macOS'ta `target/universal-apple-darwin/release/bundle/`) altındadır. `v*` etiketi gönderildiğinde `.github/workflows/release.yml` üç platformu otomatik derleyip taslak bir GitHub Release oluşturur.
+Çıktılar `src-tauri/target/release/bundle/` (macOS'ta `target/universal-apple-darwin/release/bundle/`) altındadır.
 
 ### Proje yapısı
 
@@ -121,7 +228,37 @@ EG AFET/
 └── tests/              Vitest testleri
 ```
 
-## Türkiye veri hazırlığı
+</details>
+
+<details>
+<summary><b>Veri klasörünün yapısı</b></summary>
+
+```
+EG_AFET_Veri/
+├── zim/          ZIM içerikleri
+├── maps/         .pmtiles haritalar
+├── ai_models/gguf/  Yapay zekâ modelleri (GGUF)
+├── turkiye/      Türkiye ham veri dosyaları
+├── library_tr/   Türkçe afet kütüphanesi belgeleri
+├── documents/    Belge Kasası (şifreli)
+├── cache/        geçici indirmeler, araçlar (kiwix-serve, go-pmtiles)
+└── db/           SQLite veritabanı (FTS5)
+```
+
+</details>
+
+<details>
+<summary><b>Güvenlik</b></summary>
+
+- İnternet erişimi izin listesindeki alan adlarıyla sınırlıdır (Kiwix, Protomaps, GitHub, Hugging Face, AFAD, Kandilli, EMSC, USGS, OpenStreetMap hizmetleri…). Yönlendirmeler yalnızca HTTPS ve izin listesi içinde takip edilir.
+- İndirilen paketler SHA-256 (veya kaynağın sunduğu MD5) ile doğrulanır; doğrulanamayan dosya kurulmaz.
+- Yapay zekâ motoru (llama.cpp) yalnızca 127.0.0.1 üzerinde çalışır.
+- Belge kasası AES-256-GCM ve Argon2id kullanır; 15 dakika işlem yapılmazsa kilitlenir.
+
+</details>
+
+<details>
+<summary><b>Türkiye veri paketi hazırlama</b></summary>
 
 Uygulama Türkiye verilerini Paket Yöneticisi üzerinden doğrudan kaynaklarından indirir. İnternet olmayan bilgisayarlara hazır veri taşımak için tek bir SQLite paketi üretilebilir:
 
@@ -133,7 +270,10 @@ python scripts/build_turkiye_pack.py --only health --provinces 06,34,35     # se
 
 Oluşan dosya uygulamada **İndirme ve Paket Yöneticisi → Veri paketi (SQLite) içe aktar** ile yüklenir. Betik yalnızca Python standart kütüphanesini kullanır.
 
-## Veri kaynakları ve bilinen sınırlamalar
+</details>
+
+<details>
+<summary><b>Veri kaynakları ve bilinen sınırlamalar</b></summary>
 
 | Veri | Kaynak | Not |
 |---|---|---|
@@ -150,8 +290,16 @@ Oluşan dosya uygulamada **İndirme ve Paket Yöneticisi → Veri paketi (SQLite
 
 Ayrıntılı lisans listesi: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Lisans
+</details>
 
-MIT — bkz. [LICENSE](LICENSE). EG AFET bir **EG ARGE MÜHENDİSLİK** ürünüdür.
+---
 
-Katkıda bulunanlar: Harita Mühendisi Erdem GÜNEŞ (erdem.gunes@muhendis.me), Bilgisayar Mühendisi Ersin GÜNEŞ (ersin.gunes@muhendis.me) — [muhendis.me](https://muhendis.me)
+<div align="center">
+
+<img src="public/logo.svg" alt="" width="72">
+
+**EG AFET** bir **EG ARGE MÜHENDİSLİK** ürünüdür · [MIT lisansı](LICENSE) · [muhendis.me](https://muhendis.me)
+
+Harita Mühendisi Erdem GÜNEŞ (erdem.gunes@muhendis.me) · Bilgisayar Mühendisi Ersin GÜNEŞ (ersin.gunes@muhendis.me)
+
+</div>

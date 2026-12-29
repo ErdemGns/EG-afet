@@ -1,59 +1,169 @@
-# EG AFET
+<div align="center">
 
-**Download knowledge before an emergency; access it even when the internet and power are down.**
+<img src="docs/gorseller/afis-en.png" alt="EG AFET – with you even when the internet and power are down" width="100%">
 
-EG AFET combines an offline library (Wikipedia and other ZIM content), offline maps, Türkiye-specific disaster data (assembly areas, health facilities, earthquakes, active faults), a local AI assistant, an encrypted document vault and emergency tools in one desktop application for Windows, Linux and macOS.
+<br><br>
 
+[Türkçe](README.md) · **English**
+
+[![Latest release](https://img.shields.io/github/v/release/ErdemGns/EG-afet?label=release&color=E8901C)](https://github.com/ErdemGns/EG-afet/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-15233A)](LICENSE)
+![Free](https://img.shields.io/badge/free-no%20account-2E9E5B)
+
+[**Download**](#download) · [**What it does**](#features) · [**How to use**](#usage) · [**FAQ**](#faq) · [**Developers**](#developers)
+
+</div>
+
+## What is EG AFET?
+
+In a major earthquake the **internet, phones and electricity** are often the first things to go, right when you need information most:
+*Where is the assembly area? Which hospital is closest? How do I stop bleeding? How do I make water safe?*
+
+**EG AFET downloads that knowledge to your computer beforehand.** When the connection drops, the maps, guide, library and tools keep working. The interface is available in Turkish and English, and the local data focuses on Türkiye.
+
+> [!IMPORTANT]
 > EG AFET does not replace official warning and rescue services. In an emergency, call **112** first.
 
-Türkçe: [README.md](README.md)
+<a id="download"></a>
 
-## Download and install (Windows)
+## ⬇️ Download
 
-### [⬇ Download the EG AFET 1.4.1 installer (.exe)](https://github.com/ErdemGns/EG-afet/releases/download/v1.4.1/EG.AFET_1.4.1_x64-setup.exe)
+<div align="center">
 
-Windows 10/11 (64-bit) · about 6 MB · free · no admin rights needed · [all releases](https://github.com/ErdemGns/EG-afet/releases)
+<a href="https://github.com/ErdemGns/EG-afet/releases/latest/download/EG-AFET-Windows-x64-Setup.exe"><img src="docs/gorseller/indir-windows.svg" alt="Download for Windows (.exe)" width="264"></a>
 
-1. Download **`EG.AFET_1.4.1_x64-setup.exe`** from the link above.
-2. Double-click the downloaded file.
-3. If Windows shows "Windows protected your PC", choose **More info → Run anyway**.
-   This can appear because the installer is not digitally signed; only download it from this page.
-4. Pick a language (Turkish/English), finish the setup and open **EG AFET** from the Start menu.
-5. On first launch pick a data folder (a USB stick or external disk works).
-6. While online, download the **Basic** profile in the Package Manager. Downloaded content then works offline.
+**Linux and macOS** packages are being prepared and will appear here soon.
 
-To verify the file, compare the output of `Get-FileHash <file> -Algorithm SHA256` in PowerShell with the SHA-256 on the [release page](https://github.com/ErdemGns/EG-afet/releases/tag/v1.4.1).
+Free · No account · [All releases](https://github.com/ErdemGns/EG-afet/releases)
 
-## Features
+</div>
 
-| Section | What it does |
-|---|---|
-| **Dashboard** | Installed packages, disk, last update, connection status, readiness score, quick cards (nearest assembly area, 112, guide, earthquakes, flashlight) |
-| **Library** | ZIM downloads from the Kiwix OPDS catalog, multi-tab reader, bookmarks, print to PDF; Turkish-aware (ı/i, ş/s…) full-text search over a disaster library (PDF/TXT/MD import) |
-| **Map** | MapLibre + PMTiles, offline via the local `egmap://` protocol; world/Türkiye/province maps, layers (assembly, hospital, pharmacy, blood centre, shelter, faults, earthquakes, saved places), manual location, home/work/school, place search (FTS), haversine distance and bearing |
-| **AI** | Hardware scan, reasoned model recommendation, built-in llama.cpp engine (no separate program), GGUF model download and search on Hugging Face, general chat plus a "with my data" mode with citations (guide, library, ZIM, optional vault), saved chats |
-| **Emergency tools** | Go-bag checklist (AFAD), printable family plan, water/food calculator, first-aid quick guide, emergency numbers, flashlight/SOS/Morse light, Morse translator, “I'm safe” message, radio/Meshtastic guide, unit converter, sunrise/sunset, power budget, timer + notes |
-| **Türkiye** | Assembly areas (province → district → neighbourhood, manual add), health facilities and temporary shelters, provincial emergency contacts, earthquakes (Kandilli/AFAD/EMSC/USGS, cached), active faults (GEM), neighbourhood risk data import, survival guide |
-| **Vault** | AES-256-GCM + Argon2id, auto-lock, optional AI access |
-| **Package manager** | World/Türkiye catalogs, Basic/Standard/Full profiles, disk estimate, pause/resume, HTTP Range resume, SHA-256 verification, concurrency limit, update check |
+### Installation
 
-## Privacy and security
+<details open>
+<summary><b>🪟 Windows</b> (10 / 11, 64-bit)</summary>
 
-- No account, telemetry or ads. The app never connects to the internet on its own.
-- The internet is used only for downloads/updates the user starts, and only to **allow-listed** official domains. Redirects are followed only over HTTPS and within the allow-list.
-- Every download is verified with SHA-256 (or the MD5 published by the source); unverified files are not installed.
-- The AI engine (llama.cpp) is downloaded from its official GitHub release, verified with the GitHub file digest (SHA-256) and runs only on 127.0.0.1. Models are downloaded from Hugging Face and each file is verified against the SHA-256 published by Hugging Face.
-- Tauri capabilities follow least privilege; the CSP allows local resources only.
+1. Double-click **`EG-AFET-Windows-x64-Setup.exe`**.
+2. If "Windows protected your PC" appears, choose **More info → Run anyway**.
+3. Pick a language and finish the setup. No admin password is needed.
+4. Open **EG AFET** from the Start menu.
 
-## Installation details
+</details>
 
-- **Windows:** a ready-made installer is published; see [Download and install](#download-and-install-windows).
-  It installs for the current user only. If Microsoft Edge WebView2 is missing (it ships with Windows 11), the installer downloads it.
-- **Linux and macOS:** no ready-made package has been published yet; build from source as described below.
+> [!NOTE]
+> **Why the security warning?** The installers do not carry a paid developer certificate, so Windows and macOS warn about them.
+> Download only from this page. SHA-256 values are on the [release page](https://github.com/ErdemGns/EG-afet/releases/latest).
 
-On first launch pick a data folder (a USB stick or external disk works). The app creates `EG_AFET_Veri/` with `zim/`, `maps/`, `ai_models/`, `turkiye/`, `library_tr/`, `documents/`, `cache/` and `db/`. Then choose the **Basic** profile in the Package Manager.
+<a id="features"></a>
 
-## Development
+## ✨ What it does
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/gorseller/harita.png" alt="Offline map screen">
+<h3>🗺️ Offline map</h3>
+Assembly areas, hospitals, pharmacies and fault lines on one map. Save your home to see the <b>distance and direction</b> to the nearest point.
+</td>
+<td width="50%" valign="top">
+<img src="docs/gorseller/saglik.png" alt="Health facilities screen">
+<h3>🏥 Places near you</h3>
+Lists the closest hospitals, pharmacies, blood centres and assembly areas. Add missing assembly areas yourself.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<img src="docs/gorseller/rehber.png" alt="Survival guide screen">
+<h3>📖 Survival guide</h3>
+Earthquakes, first aid, water, fire, shelter, under rubble… ready right after installation, <b>nothing to download</b>.
+</td>
+<td valign="top">
+<img src="docs/gorseller/araclar.png" alt="Emergency tools screen">
+<h3>🎒 Emergency tools</h3>
+Go-bag checklist, family plan, water and food calculator, SOS light, Morse translator, “I'm safe” message and more: <b>13 tools</b>.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<img src="docs/gorseller/depremler.png" alt="Earthquakes screen">
+<h3>📈 Recent earthquakes</h3>
+Kandilli, AFAD, EMSC and USGS data together. The last list stays visible offline.
+</td>
+<td valign="top">
+<img src="docs/gorseller/paketler.png" alt="Package manager screen">
+<h3>📦 Easy downloads</h3>
+Pick a ready-made profile and the app does the rest. Interrupted downloads <b>resume where they stopped</b>.
+</td>
+</tr>
+</table>
+
+**Also included:**
+
+- 📚 **Library:** download Wikipedia and similar sources to read offline; add your own PDFs and search inside them.
+- 🤖 **AI assistant:** runs on your own computer. Once a model is downloaded it needs no internet, and it can cite the data you downloaded.
+- 🔒 **Document vault:** keep encrypted copies of ID, deed and insurance documents.
+
+<a id="usage"></a>
+
+## 🚀 How to use
+
+| | Step | What to do |
+|:-:|---|---|
+| **1** | **Pick a folder** | On first launch choose where data is stored. A USB stick or external disk works too. |
+| **2** | **Download while online** | Choose the **Basic** profile in the **Package Manager** (about 5 GB for Türkiye), or just your province map and assembly areas. |
+| **3** | **Save your home** | Mark home, work and school on the **Map**. Look up your official assembly area and add it. |
+| **4** | **Get prepared** | Tick off the go-bag checklist and print your family plan in **Emergency Tools**. |
+
+<a id="faq"></a>
+
+## ❓ FAQ
+
+<details>
+<summary><b>Does it really work offline?</b></summary>
+
+Yes. The guide and tools work right after installation; maps, library and AI work offline once downloaded. New downloads and refreshing the earthquake list need internet.
+
+</details>
+
+<details>
+<summary><b>Is my data sent anywhere?</b></summary>
+
+No. Your places, documents and chats stay on your computer and no usage data is collected.
+While online, the app refreshes the earthquake list and small data packages on its own. You can turn this off in the data and storage section of **Settings**.
+
+</details>
+
+<details>
+<summary><b>How much space does it need?</b></summary>
+
+For Türkiye, roughly: **Basic 5 GB**, **Standard 35 GB**, **Full more than 300 GB**. You can also pick packages one by one.
+
+</details>
+
+<details>
+<summary><b>How do I update?</b></summary>
+
+Download and run the new installer from this page. Your data lives in a separate folder and is not deleted.
+
+</details>
+
+<details>
+<summary><b>How current is the information?</b></summary>
+
+As current as your last download.
+
+**Assembly area records are incomplete.** The 10 earthquake-zone provinces use AFAD-sourced data from February 2023. Other provinces rely on OpenStreetMap, which has few records and none at all for many provinces. Look up your own assembly area on the official e-Devlet service now and add it to the app by hand.
+
+</details>
+
+<a id="developers"></a>
+
+## 🛠️ Developers and technical details
+
+Tauri 2 (Rust) · Svelte 5 + TypeScript · MapLibre + PMTiles · SQLite FTS5 · llama.cpp — see [AGENTS.md](AGENTS.md), [architecture](docs/ARCHITECTURE.md), [changelog](CHANGELOG.md) (in Turkish)
+
+<details>
+<summary><b>Building from source</b></summary>
 
 Requirements: Node.js 20+, Rust (stable), platform dependencies ([Tauri prerequisites](https://tauri.app/start/prerequisites/)).
 
@@ -80,9 +190,22 @@ rustup target add aarch64-apple-darwin x86_64-apple-darwin
 npm run tauri build -- --target universal-apple-darwin
 ```
 
-Artifacts land in `src-tauri/target/release/bundle/` (on macOS `target/universal-apple-darwin/release/bundle/`). Pushing a `v*` tag runs `.github/workflows/release.yml`, which builds all three platforms and creates a draft GitHub Release.
+Artifacts land in `src-tauri/target/release/bundle/` (on macOS `target/universal-apple-darwin/release/bundle/`).
 
-## Türkiye data preparation
+</details>
+
+<details>
+<summary><b>Security</b></summary>
+
+- Internet access is limited to allow-listed domains; redirects are followed only over HTTPS and within the allow-list.
+- Downloaded packages are verified with SHA-256 (or the MD5 published by the source); unverified files are not installed.
+- The AI engine (llama.cpp) runs only on 127.0.0.1.
+- The vault uses AES-256-GCM and Argon2id and locks after 15 minutes of inactivity.
+
+</details>
+
+<details>
+<summary><b>Türkiye data preparation</b></summary>
 
 The app downloads Türkiye data from its sources through the Package Manager. To carry prepared data to offline machines, build a single SQLite pack:
 
@@ -94,7 +217,10 @@ python scripts/build_turkiye_pack.py --only health --provinces 06,34,35     # se
 
 Load it in **Package Manager → Import data pack (SQLite)**. The script uses only the Python standard library.
 
-## Data sources and known limitations
+</details>
+
+<details>
+<summary><b>Data sources and known limitations</b></summary>
 
 | Data | Source | Note |
 |---|---|---|
@@ -110,8 +236,16 @@ Load it in **Package Manager → Import data pack (SQLite)**. The script uses on
 
 Full licence list: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## License
+</details>
 
-MIT — see [LICENSE](LICENSE). EG AFET is an **EG ARGE MÜHENDİSLİK** product.
+---
 
-Contributors: Erdem GÜNEŞ, Geomatics Engineer (erdem.gunes@muhendis.me), Ersin GÜNEŞ, Computer Engineer (ersin.gunes@muhendis.me) — [muhendis.me](https://muhendis.me)
+<div align="center">
+
+<img src="public/logo.svg" alt="" width="72">
+
+**EG AFET** is an **EG ARGE MÜHENDİSLİK** product · [MIT license](LICENSE) · [muhendis.me](https://muhendis.me)
+
+Erdem GÜNEŞ, Geomatics Engineer (erdem.gunes@muhendis.me) · Ersin GÜNEŞ, Computer Engineer (ersin.gunes@muhendis.me)
+
+</div>

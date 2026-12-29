@@ -72,7 +72,8 @@ Arka uç gerektiren akışlar (indirme, harita çıkarma) tarayıcı önizlemesi
 4. `npm run release` — önce `release/` ve `src-tauri/target/release/bundle/` içindeki eski sürümleri siler, sonra derler ve yalnızca yeni
    yükleyiciyi (`EG AFET_<sürüm>_x64-setup.exe`) SHA-256 değeriyle birlikte `release/` klasörüne koyar.
 5. Git etiketi `v<sürüm>` gönderildiğinde CI üç platform için yükleyici üretir.
-6. `README.md` ve `README.en.md` içindeki "İndir ve kur" bağlantısını ve sürüm numarasını yeni yükleyiciye göre güncelleyin.
+6. GitHub sürümündeki dosya adları sabittir (`EG-AFET-Windows-x64-Setup.exe`, `EG-AFET-Linux-x64.AppImage`, `EG-AFET-Linux-x64.deb`, `EG-AFET-macOS-Universal.dmg`);
+   README bağlantıları `releases/latest/download/…` olduğundan sürüm değişince README güncellenmez. Yeni sürümde her platformun dosyası bulunmalıdır.
 
 ## Bilinen dış hizmet davranışları
 
